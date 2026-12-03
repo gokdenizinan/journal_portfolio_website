@@ -12,7 +12,13 @@ import {
 import styles from "@/app/cv/cv.module.css";
 import windowStyles from "@/app/cv/window.module.css";
 
-export function CvJourney({ children }: { children: ReactNode }) {
+export function CvJourney({
+  intro,
+  children,
+}: {
+  intro?: ReactNode;
+  children: ReactNode;
+}) {
   const [shade, setShade] = useState(0);
   const [dragging, setDragging] = useState(false);
   const shadeValue = useRef(0);
@@ -148,67 +154,75 @@ export function CvJourney({ children }: { children: ReactNode }) {
       ref={page}
       className={`${styles.page}${dark ? ` ${styles.dark}` : ""}`}
     >
-      <div className={styles.windowPosition}>
-        <div
-          className={`${windowStyles["window-scene"]}${dark ? ` ${windowStyles.night}` : ""}`}
-        >
+      <div className={styles.heroRow}>
+        {intro ? <div className={styles.heroText}>{intro}</div> : null}
+        <div className={styles.windowPosition}>
           <div
-            className={`${windowStyles["airplane-window"]}${dragging ? ` ${windowStyles.dragging}` : ""}`}
-            role="slider"
-            tabIndex={0}
-            aria-label="Window shade"
-            aria-describedby={hintId}
-            aria-orientation="vertical"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round((1 - shade) * 100)}
-            aria-valuetext={
-              shade === 0
-                ? "Open"
-                : shade === 1
-                  ? "Closed"
-                  : `${Math.round((1 - shade) * 100)}% open`
-            }
-            onPointerDown={startDrag}
-            onPointerMove={moveDrag}
-            onPointerUp={(event) => finishDrag(event)}
-            onPointerCancel={(event) => finishDrag(event, true)}
-            onLostPointerCapture={(event) => finishDrag(event, true)}
-            onKeyDown={handleKey}
+            className={`${windowStyles["window-scene"]}${dark ? ` ${windowStyles.night}` : ""}`}
           >
-            <span className={windowStyles["window-outer"]}>
-              <span className={windowStyles["window-inner"]}>
-                <span ref={view} className={windowStyles["window-view"]}>
-                  <span className={windowStyles.sky} />
-                  <span className={windowStyles.stars} />
-                  <span className={windowStyles.sun} />
-                  <span
-                    className={`${windowStyles.cloud} ${windowStyles["cloud-one"]}`}
-                  />
-                  <span
-                    className={`${windowStyles.cloud} ${windowStyles["cloud-two"]}`}
-                  />
-                  <span
-                    className={`${windowStyles.cloud} ${windowStyles["cloud-three"]}`}
-                  />
-                  <span className={windowStyles.wing} />
-                  <span
-                    className={windowStyles["window-shade"]}
-                    style={{ transform: `translateY(${(shade - 1) * 82}%)` }}
-                  >
-                    <span className={windowStyles["shade-handle"]} />
+            <div
+              className={`${windowStyles["airplane-window"]}${dragging ? ` ${windowStyles.dragging}` : ""}`}
+              role="slider"
+              tabIndex={0}
+              aria-label="Window shade"
+              aria-describedby={hintId}
+              aria-orientation="vertical"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round((1 - shade) * 100)}
+              aria-valuetext={
+                shade === 0
+                  ? "Open"
+                  : shade === 1
+                    ? "Closed"
+                    : `${Math.round((1 - shade) * 100)}% open`
+              }
+              onPointerDown={startDrag}
+              onPointerMove={moveDrag}
+              onPointerUp={(event) => finishDrag(event)}
+              onPointerCancel={(event) => finishDrag(event, true)}
+              onLostPointerCapture={(event) => finishDrag(event, true)}
+              onKeyDown={handleKey}
+            >
+              <span className={windowStyles["window-outer"]}>
+                <span className={windowStyles["window-inner"]}>
+                  <span ref={view} className={windowStyles["window-view"]}>
+                    <span className={windowStyles.sky} />
+                    <span className={windowStyles.stars} />
+                    <span className={windowStyles.sun} />
+                    <span
+                      className={`${windowStyles.cloud} ${windowStyles["cloud-one"]}`}
+                    />
+                    <span
+                      className={`${windowStyles.cloud} ${windowStyles["cloud-two"]}`}
+                    />
+                    <span
+                      className={`${windowStyles.cloud} ${windowStyles["cloud-three"]}`}
+                    />
+                    <span className={windowStyles["passing-plane"]}>
+                      <svg viewBox="0 0 24 24">
+                        <path d="m21 11-7-3V3.5a2 2 0 0 0-4 0V8l-7 3v2l7-1v5l-2 1.5V20l4-1 4 1v-1.5L14 17v-5l7 1z" />
+                      </svg>
+                    </span>
+                    <span className={windowStyles.wing} />
+                    <span
+                      className={windowStyles["window-shade"]}
+                      style={{ transform: `translateY(${(shade - 1) * 82}%)` }}
+                    >
+                      <span className={windowStyles["shade-handle"]} />
+                    </span>
+                    <span className={windowStyles["glass-reflection"]} />
                   </span>
-                  <span className={windowStyles["glass-reflection"]} />
                 </span>
               </span>
+            </div>
+            <span className={windowStyles["window-caption"]}>
+              {dark ? "A QUIETER POINT OF VIEW." : "A DIFFERENT POINT OF VIEW."}
+            </span>
+            <span id={hintId} className={windowStyles.windowHint}>
+              Drag up or down · Click to toggle
             </span>
           </div>
-          <span className={windowStyles["window-caption"]}>
-            {dark ? "A QUIETER POINT OF VIEW." : "A DIFFERENT POINT OF VIEW."}
-          </span>
-          <span id={hintId} className={windowStyles.windowHint}>
-            Drag up or down · Click to toggle
-          </span>
         </div>
       </div>
       <div className={styles.content}>{children}</div>

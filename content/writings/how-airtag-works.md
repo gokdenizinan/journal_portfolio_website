@@ -1,5 +1,5 @@
 ---
-title: "How AirTag Works?"
+title: "How AirTag Works"
 slug: "how-airtag-works"
 date: "2026-07-27"
 displayDate: "Jul 27, 2026"

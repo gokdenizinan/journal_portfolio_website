@@ -18,8 +18,8 @@ const projectLinks: Record<string, { href: string; label: string }> = {
     label: "View on GitHub",
   },
   "CrossPoint Reader & Free-Ink SDK": {
-    href: "https://github.com/crosspoint-reader/crosspoint-reader/pull/4692",
-    label: "View on GitHub",
+    href: "/crosspoint-free-ink.html",
+    label: "Explore project",
   },
   "HugSelect Django UI": {
     href: "/hugselect-django-ui.html",
@@ -50,38 +50,41 @@ function Plane() {
 
 export default function CvPage() {
   return (
-    <CvJourney>
-      <div className={styles.identity}>
-        <span className={styles.perforation} aria-hidden="true" />
-        <div>
-          <span className={styles.name}>{site.name}</span>
-          <span>Istanbul, Turkey</span>
-          <span className={styles.identityNote}>
-            A WORK IN PROGRESS. ALWAYS.
-          </span>
-        </div>
-      </div>
-      <a className={styles.download} href="/cv_gokdeniz.pdf" download>
-        Download CV <span aria-hidden="true">↓</span>
-      </a>
-
-      <header className={styles.intro}>
-        <p className={styles.eyebrow}>CURIOSITY IS THE DEPARTURE POINT.</p>
-        <h1>Computer Science &amp; Economics student.</h1>
-        <p className={styles.introText}>
-          Building things, understanding how they work.
-          <br className={styles.desktopBreak} /> Curious about software,
-          economics, and the systems we use.
-        </p>
-        <nav className={styles.contents} aria-label="CV sections">
-          <a href="#journey">Journey</a>
-          <span>·</span>
-          <a href="#projects">Projects</a>
-          <span>·</span>
-          <a href="#skills">Skills</a>
-        </nav>
-      </header>
-
+    <CvJourney
+      intro={
+        <header className={styles.intro}>
+          <p className={styles.eyebrow}>CURIOSITY IS THE DEPARTURE POINT.</p>
+          <h1>{site.name}</h1>
+          <p className={styles.introRole}>
+            Computer Science &amp; Economics · Sabancı University, Istanbul
+          </p>
+          <p className={styles.introText}>
+            Building things, understanding how they work.
+            <br className={styles.desktopBreak} /> Curious about software,
+            economics, and the systems we use.
+          </p>
+          <div className={styles.introActions}>
+            <a
+              className={styles.downloadButton}
+              href={site.cvPdf}
+              download="Gokdeniz-Inan-CV.pdf"
+            >
+              Download CV (PDF) <span aria-hidden="true">↓</span>
+            </a>
+            <a className={styles.introMail} href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </div>
+          <nav className={styles.contents} aria-label="CV sections">
+            <a href="#journey">Journey</a>
+            <span>·</span>
+            <a href="#projects">Projects</a>
+            <span>·</span>
+            <a href="#skills">Skills</a>
+          </nav>
+        </header>
+      }
+    >
       <section
         id="journey"
         className={styles.journey}
@@ -89,9 +92,11 @@ export default function CvPage() {
       >
         <h2 id="journey-heading" className={styles.routeStart}>
           <span>FLIGHT PLAN</span>
-          <Plane />
         </h2>
         <div className={styles.timeline} data-cv-timeline>
+          <span className={styles.flightMarker} aria-hidden="true">
+            <Plane />
+          </span>
           <article className={styles.stop}>
             <div className={styles.date}>
               <span>RESEARCH · NL</span>
@@ -105,7 +110,9 @@ export default function CvPage() {
               W
             </span>
             <h3>Wageningen University &amp; Research</h3>
-            <p className={styles.role}>Student Researcher · Information Technology Group</p>
+            <p className={styles.role}>
+              Student Researcher · Information Technology Group
+            </p>
             <p className={styles.description}>
               Developed HugSelect, an evidence-driven Django decision-support
               tool for selecting Hugging Face foundation models.
@@ -121,8 +128,8 @@ export default function CvPage() {
                 <li>
                   Built the Django application that turns a natural-language
                   request and MoSCoW priorities into structured criteria and
-                  ranks models from an Elasticsearch snapshot of 69,000
-                  Hugging Face records.
+                  ranks models from an Elasticsearch snapshot of 69,000 Hugging
+                  Face records.
                 </li>
                 <li>
                   Implemented explainable decision views: criterion-level
@@ -242,120 +249,124 @@ export default function CvPage() {
           <span>01 / PROJECTS</span>
         </div>
         <h2 id="projects-heading">From an idea to something real.</h2>
-        {cvProjects.map((project, index) => (
-          <details className={styles.project} key={project.role}>
-            <summary>
-              <span className={styles.projectNumber}>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className={styles.projectTitle}>
-                <strong>{project.role}</strong>
-                <span>{project.company}</span>
-              </span>
-              <span className={styles.plus} aria-hidden="true">
-                +
-              </span>
-            </summary>
-            <div className={styles.projectBody}>
-              <p className={styles.period}>{project.period}</p>
-              <ul>
-                {project.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              {projectLinks[project.role] && (
-                <Link
-                  href={projectLinks[project.role].href}
-                  target={
-                    projectLinks[project.role].href.startsWith("https:")
-                      ? "_blank"
-                      : undefined
-                  }
-                  rel={
-                    projectLinks[project.role].href.startsWith("https:")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className={styles.textLink}
-                >
-                  {projectLinks[project.role].label} ↗
-                </Link>
-              )}
+        <div className={styles.projectGrid}>
+          {cvProjects.map((project, index) => (
+            <details className={styles.project} key={project.role}>
+              <summary>
+                <span className={styles.projectNumber}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className={styles.projectTitle}>
+                  <strong>{project.role}</strong>
+                  <span>{project.company}</span>
+                </span>
+                <span className={styles.plus} aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <div className={styles.projectBody}>
+                <p className={styles.period}>{project.period}</p>
+                <ul>
+                  {project.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                {projectLinks[project.role] && (
+                  <Link
+                    href={projectLinks[project.role].href}
+                    target={
+                      projectLinks[project.role].href.startsWith("https:")
+                        ? "_blank"
+                        : undefined
+                    }
+                    rel={
+                      projectLinks[project.role].href.startsWith("https:")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className={styles.textLink}
+                  >
+                    {projectLinks[project.role].label} ↗
+                  </Link>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div className={styles.sectionPair}>
+        <section
+          id="skills"
+          className={styles.section}
+          aria-labelledby="skills-heading"
+        >
+          <div className={styles.sectionLabel}>
+            <span>CARRY-ON ESSENTIALS</span>
+            <span>02 / SKILLS</span>
+          </div>
+          <h2 id="skills-heading">What I bring along.</h2>
+          <div className={styles.skillGroup}>
+            <h3>Programming</h3>
+            <div className={styles.tags}>
+              {["Python", "C++", "Java", "SQL", "R", "Swift"].map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
             </div>
-          </details>
-        ))}
-      </section>
+          </div>
+          <div className={styles.skillGroup}>
+            <h3>Frameworks &amp; tools</h3>
+            <div className={styles.tags}>
+              {[
+                "SwiftUI",
+                "Django",
+                "PostgreSQL",
+                "Elasticsearch",
+                "Docker",
+                "Git",
+                "VS Code",
+                "RStudio",
+                "MySQL",
+                "ArcGIS Pro",
+                "Rhino3D",
+                "Grasshopper",
+                "3D Printing",
+              ].map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </div>
+          </div>
+          <div className={styles.skillGroup}>
+            <h3>Languages</h3>
+            <p>
+              Turkish <span>Native</span> · English <span>C1</span> · German{" "}
+              <span>A2</span>
+            </p>
+          </div>
+        </section>
 
-      <section
-        id="skills"
-        className={styles.section}
-        aria-labelledby="skills-heading"
-      >
-        <div className={styles.sectionLabel}>
-          <span>CARRY-ON ESSENTIALS</span>
-          <span>02 / SKILLS</span>
-        </div>
-        <h2 id="skills-heading">What I bring along.</h2>
-        <div className={styles.skillGroup}>
-          <h3>Programming</h3>
-          <div className={styles.tags}>
-            {["Python", "C++", "Java", "SQL", "R", "Swift"].map((skill) => (
-              <span key={skill}>{skill}</span>
-            ))}
+        <section className={styles.section} aria-labelledby="learning-heading">
+          <div className={styles.sectionLabel}>
+            <span>STILL EXPLORING</span>
+            <span>03 / LEARNING</span>
           </div>
-        </div>
-        <div className={styles.skillGroup}>
-          <h3>Frameworks &amp; tools</h3>
-          <div className={styles.tags}>
-            {[
-              "SwiftUI",
-              "Django",
-              "PostgreSQL",
-              "Elasticsearch",
-              "Docker",
-              "Git",
-              "VS Code",
-              "RStudio",
-              "MySQL",
-              "ArcGIS Pro",
-              "Rhino3D",
-              "Grasshopper",
-              "3D Printing",
-            ].map((skill) => (
-              <span key={skill}>{skill}</span>
-            ))}
+          <h2 id="learning-heading">A little further, every day.</h2>
+          <div className={styles.certificate}>
+            <span aria-hidden="true">↗</span>
+            <div>
+              <h3>CS50&apos;s Introduction to Programming with Python</h3>
+              <p>Harvard University</p>
+            </div>
           </div>
-        </div>
-        <div className={styles.skillGroup}>
-          <h3>Languages</h3>
-          <p>
-            Turkish <span>Native</span> · English <span>C1</span> · German{" "}
-            <span>A2</span>
-          </p>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="learning-heading">
-        <div className={styles.sectionLabel}>
-          <span>STILL EXPLORING</span>
-          <span>03 / LEARNING</span>
-        </div>
-        <h2 id="learning-heading">A little further, every day.</h2>
-        <div className={styles.certificate}>
-          <span aria-hidden="true">↗</span>
-          <div>
-            <h3>CS50&apos;s Introduction to Programming with Python</h3>
-            <p>Harvard University</p>
+          <div className={styles.certificate}>
+            <span aria-hidden="true">↗</span>
+            <div>
+              <h3>Financial Markets</h3>
+              <p>Yale University · Coursera</p>
+            </div>
           </div>
-        </div>
-        <div className={styles.certificate}>
-          <span aria-hidden="true">↗</span>
-          <div>
-            <h3>Financial Markets</h3>
-            <p>Yale University · Coursera</p>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section className={styles.section} aria-labelledby="activities-heading">
         <div className={styles.sectionLabel}>
@@ -394,7 +405,9 @@ export default function CvPage() {
       </section>
 
       <section className={styles.contact} aria-labelledby="contact-heading">
-        <Plane />
+        <span className={styles.contactPlane} aria-hidden="true">
+          <Plane />
+        </span>
         <p className={styles.eyebrow}>THE NEXT DESTINATION</p>
         <h2 id="contact-heading">Let&apos;s see where this goes.</h2>
         <p>A project, a conversation, or a simple hello.</p>

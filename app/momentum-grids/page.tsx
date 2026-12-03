@@ -6,10 +6,34 @@ import { revealDelay } from '@/lib/styles';
 
 const project = projects.find((item) => item.slug === 'momentum-grids');
 
+const stack = [
+  {
+    title: 'iPhone and iPad app',
+    note: 'Native Swift, iOS 17+',
+    items: ['SwiftUI', 'WidgetKit widgets', 'Live Activities', 'App Intents and Siri', 'StoreKit 2', 'Sign in with Apple and Google', 'Offline sync'],
+  },
+  {
+    title: 'Backend and API',
+    note: 'One service for the app, widgets and web',
+    items: ['Django', 'REST API', 'PostgreSQL (Neon)', 'Vercel', 'Server-side subscription checks'],
+  },
+  {
+    title: 'Quality and reach',
+    note: 'Shipped through review, not just built',
+    items: ['GitHub Actions CI', 'Preview → production releases', 'English and Turkish', 'Dynamic Type and VoiceOver', 'No ads or trackers'],
+  },
+];
+
+const stats = [
+  { value: 'Sep 2026', label: 'First App Store release' },
+  { value: '1,800+', label: 'Automated tests, server and iOS' },
+  { value: '640+', label: 'Commits, July – November 2026' },
+];
+
 export const metadata: Metadata = {
   title: 'Momentum Grids',
   description:
-    'A habit tracker for recording the days you show up and seeing your progress across the year, on the web and iOS.',
+    'An iOS habit tracker that shows each habit as a year-long grid: a SwiftUI app, a Django REST API and a tested release process, on the App Store since September 2026.',
   alternates: {
     canonical: '/momentum-grids',
   },
@@ -34,70 +58,119 @@ export default function MomentumGridsPage() {
                 {technology}
               </span>
             ))}
+            <span className="post-date">Product · 2026 – present</span>
           </div>
           <h1 className="post-heading reveal-up" style={revealDelay('120ms')}>
             {project.title}
           </h1>
           <p className="post-lede reveal-up" style={revealDelay('180ms')}>
-            A calmer way to keep track of the habits you want to make part of your life.
+            A habit tracker that shows each habit as a year-long grid. I designed, built and shipped it end to end: the
+            SwiftUI app, the Django API behind it, and the release process.
           </p>
           <div className="post-actions reveal-up" style={revealDelay('240ms')}>
-            <Link href={project.liveUrl ?? 'https://momentumgrids.com/'} className="btn-primary" target="_blank" rel="noopener">
-              Open the web app ↗
-            </Link>
             {project.appStoreUrl ? (
-              <Link href={project.appStoreUrl} className="btn-ghost" target="_blank" rel="noopener">
-                Download on the App Store ↗
+              <Link href={project.appStoreUrl} className="btn-primary" target="_blank" rel="noopener">
+                View on the App Store ↗
               </Link>
             ) : null}
+            <Link href={project.liveUrl ?? 'https://momentumgrids.com/'} className="btn-ghost" target="_blank" rel="noopener">
+              Open the web app ↗
+            </Link>
           </div>
         </div>
       </header>
 
       <article className="post-content">
         <div className="container container-narrow">
+          <div className="post-phone-pair">
+            <figure>
+              <img
+                src="/projects/momentum-grids-quest.jpg"
+                width={598}
+                height={1300}
+                alt="Home screen with a pixel-art weekly quest, 'The cattle of the Sun', showing health and XP bars and the week's progress above today's habits."
+              />
+              <figcaption>Home: the weekly quest above today&apos;s habits.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/projects/momentum-grids-habit.jpg"
+                width={598}
+                height={1300}
+                alt="Habit detail for Morning pages with streak, yearly total and a six-month grid of completed days."
+              />
+              <figcaption>Habit detail: the grid makes the pattern visible.</figcaption>
+            </figure>
+          </div>
+
           <h2>The problem</h2>
           <p>
-            Building a habit happens in small moments, so it can be hard to notice the progress while you are in the
-            middle of it. A missed day can feel bigger than a week of effort, and notes scattered across different
-            places make it difficult to see the pattern you are creating.
+            Building a habit happens in small moments, so progress is hard to see while you are in the middle of it. A
+            missed day can feel bigger than a week of effort, and most trackers make it worse by resetting a streak to
+            zero.
           </p>
 
-          <h2>A year of small wins, in one view</h2>
-          <p>
-            Momentum Grids gives each day a place in a year-at-a-glance heatmap. Mark the days you show up, then look
-            back to see your rhythm take shape. The goal is not a perfect streak; it is making your effort visible so
-            you can recognise what is working and return after the days that do not go to plan.
-          </p>
-          <p>
-            Use it for reading, exercise, practising an instrument, or any routine you want to build. The grid turns an
-            abstract intention into a simple record you can understand at a glance.
-          </p>
+          <h2>What I built</h2>
+          <div className="post-stack">
+            {stack.map((group) => (
+              <section key={group.title}>
+                <h3>{group.title}</h3>
+                <p>{group.note}</p>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
 
-          <h2>Made for steady progress</h2>
+          <h2>Design decisions</h2>
           <ul>
-            <li>Track the habits that matter to you and record the days you complete them.</li>
-            <li>See your consistency across the year in a heatmap-style view.</li>
-            <li>Use a simple, focused space to notice progress without turning it into a competition.</li>
-            <li>Pick up your routine again after a gap; one missed day does not erase the work around it.</li>
+            <li>
+              <strong>No fragile streaks.</strong> Days can be frozen for illness or travel, and the year grid keeps the
+              work visible after a gap instead of resetting it.
+            </li>
+            <li>
+              <strong>Habits that fit real routines.</strong> Yes/no habits, counted habits such as glasses of water or
+              pages read, and routines that chain one habit after another.
+            </li>
+            <li>
+              <strong>A quest to keep it playful.</strong> Each week is an island with a challenge; every habit completed
+              that day counts as a strike, and progress earns levels and XP.
+            </li>
+            <li>
+              <strong>Accessible and localised from the start.</strong> Dynamic Type, VoiceOver, and full English and
+              Turkish versions across the app, widgets and Siri shortcuts.
+            </li>
+          </ul>
+
+          <h2>In numbers</h2>
+          <ul className="post-stats">
+            {stats.map((stat) => (
+              <li key={stat.label}>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </li>
+            ))}
           </ul>
 
           <div className="related-link-card">
-            <span className="small-note-kicker">Find Your Rhythm</span>
+            <span className="small-note-kicker">Try it</span>
             <h2>Start with one square</h2>
             <p>
-              Choose one habit you would like to make more consistent. Record it, give it time, and let the grid show
-              you the progress that is easy to miss day by day.
+              Pick one habit you would like to make more consistent, record it for a few weeks, and let the grid show
+              the progress that is easy to miss day by day.
             </p>
             <div className="post-actions related-writing-actions">
-              <Link href={project.liveUrl ?? 'https://momentumgrids.com/'} className="btn-primary" target="_blank" rel="noopener">
-                Try Momentum Grids on the web ↗
-              </Link>
               {project.appStoreUrl ? (
-                <Link href={project.appStoreUrl} className="btn-ghost" target="_blank" rel="noopener">
+                <Link href={project.appStoreUrl} className="btn-primary" target="_blank" rel="noopener">
                   Get the iOS app ↗
                 </Link>
               ) : null}
+              <Link href={project.liveUrl ?? 'https://momentumgrids.com/'} className="btn-ghost" target="_blank" rel="noopener">
+                Try it on the web ↗
+              </Link>
             </div>
           </div>
         </div>
