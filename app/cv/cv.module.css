@@ -10,13 +10,13 @@
   position: relative;
   background: var(--cv-bg);
   color: var(--cv-ink);
-  padding: 98px 24px 0;
+  padding: 112px 24px 0;
   transition:
     background 0.65s,
     color 0.65s;
   min-height: 100vh;
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
 }
 .dark {
   --cv-bg: #232824;
@@ -35,62 +35,59 @@
   outline-offset: 6px;
 }
 .content {
-  max-width: var(--max-narrow);
+  max-width: 880px;
   margin: 0 auto;
 }
-.identity {
-  position: absolute;
-  left: 54px;
-  top: 111px;
-  display: flex;
-  gap: 15px;
-  font: 0.8125rem/1.8 var(--cv-type);
-  text-transform: uppercase;
-  letter-spacing: 1.3px;
-  color: var(--cv-muted);
-}
-.identity > div {
-  display: flex;
-  flex-direction: column;
-}
-.name {
-  font-weight: 600;
+.introRole {
+  font-size: 1.125rem;
   color: var(--cv-ink);
-  font-size: 0.8125rem;
+  margin-bottom: 6px;
 }
-.identityNote {
-  font-size: 0.6875rem;
-  color: var(--cv-faint);
-  margin-top: 6px;
-  letter-spacing: 1px;
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 22px;
+  margin-top: 28px;
 }
-.perforation {
-  width: 7px;
-  align-self: stretch;
-  opacity: 0.5;
-  background: radial-gradient(circle, var(--cv-faint) 0.6px, transparent 0.9px)
-    0 0/3px 3px;
+.downloadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font: 400 0.875rem var(--cv-type);
+  color: var(--cv-bg);
+  background: var(--cv-accent);
+  border-radius: 8px;
+  transition: filter 0.2s, transform 0.2s;
 }
-.download {
-  position: absolute;
-  right: 54px;
-  top: 112px;
-  font: 0.8125rem var(--cv-type);
+.downloadButton:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.introMail {
+  font: 0.875rem var(--cv-type);
   color: var(--cv-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--cv-line);
+  text-underline-offset: 4px;
 }
-.download span {
-  margin-left: 12px;
-}
-.download:hover {
+.introMail:hover {
   color: var(--cv-accent);
+}
+.heroRow {
+  max-width: 880px;
+  margin: 0 auto;
 }
 .windowPosition {
   display: flex;
   justify-content: center;
+  margin-top: 36px;
 }
 .intro {
   text-align: center;
-  padding: 30px 35px 0;
+  padding: 24px 35px 0;
 }
 .eyebrow {
   font: 0.6875rem var(--cv-type);
@@ -100,10 +97,10 @@
 }
 .intro h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.5vw, 3.75rem);
-  line-height: 1.12;
-  font-weight: 400;
-  letter-spacing: -0.7px;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   margin-bottom: 13px;
 }
 .introText {
@@ -129,7 +126,7 @@
   color: var(--cv-accent);
 }
 .journey {
-  margin: 44px 25px 0 90px;
+  margin: 56px 25px 0 90px;
   scroll-margin-top: 98px;
 }
 .routeStart {
@@ -146,18 +143,36 @@
   font: 0.6875rem var(--cv-type);
   letter-spacing: 1px;
 }
-.routeStart svg {
-  width: 17px;
-  height: 17px;
-  fill: currentColor;
-  transform: rotate(180deg);
-}
 .routeStart:after {
   content: "";
   position: absolute;
-  top: 39px;
-  height: 44px;
+  top: 24px;
+  height: 31px;
   border-left: 1px dashed var(--cv-line);
+}
+/* A plane that rides the route line as the reader scrolls (--cv-progress). */
+.flightMarker {
+  position: absolute;
+  left: -10px;
+  top: var(--cv-progress, 0%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--cv-bg);
+  color: var(--cv-accent);
+  transition:
+    top 0.12s linear,
+    background 0.65s;
+}
+.flightMarker svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  transform: rotate(180deg);
 }
 .timeline {
   position: relative;
@@ -242,7 +257,7 @@
 .stop h3 {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 400;
+  font-weight: var(--display-weight);
   letter-spacing: -0.3px;
   line-height: 1.5;
 }
@@ -264,6 +279,7 @@
   color: var(--cv-ink);
 }
 .description {
+  max-width: 640px;
   font-size: 0.9375rem;
   line-height: 1.85;
   color: var(--cv-muted);
@@ -365,7 +381,7 @@
   flex: none;
 }
 .section {
-  margin: 64px 25px 0 118px;
+  margin: 56px 25px 0 118px;
   padding-top: 22px;
   border-top: 1px solid var(--cv-line);
   scroll-margin-top: 95px;
@@ -381,7 +397,7 @@
 .section h2 {
   font-family: var(--font-display);
   font-size: clamp(1.45rem, 2.2vw, 2rem);
-  font-weight: 400;
+  font-weight: var(--display-weight);
   letter-spacing: -0.6px;
   line-height: 1.5;
   margin: 18px 0 16px;
@@ -398,7 +414,6 @@
   padding: 17px 0;
 }
 .project summary:hover .projectTitle strong {
-  font-family: var(--font-display);
   color: var(--cv-accent);
 }
 .projectNumber {
@@ -504,8 +519,9 @@
 }
 .certificate h3 {
   font-family: var(--font-display);
+  letter-spacing: -0.015em;
   font-size: 0.875rem;
-  font-weight: 400;
+  font-weight: var(--display-weight);
   line-height: 1.7;
 }
 .certificate p {
@@ -525,16 +541,50 @@
   text-align: center;
   padding: 84px 24px 75px;
 }
-.contact > svg {
+.contactPlane {
+  position: relative;
+  display: block;
+  width: 21px;
+  height: 21px;
+  margin: 0 auto 25px;
+  animation: plane-hover 4.5s ease-in-out infinite;
+}
+.contactPlane svg {
   width: 21px;
   height: 21px;
   fill: var(--cv-accent);
   transform: rotate(30deg);
-  margin: 0 auto 25px;
+}
+/* Dashed contrail trailing down-left from the tail. */
+.contactPlane::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 1px;
+  transform-origin: 0 50%;
+  transform: rotate(120deg) translateX(14px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cv-line) 0 5px,
+    transparent 5px 9px
+  );
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+  mask-image: linear-gradient(90deg, #000, transparent);
+}
+@keyframes plane-hover {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 3px -5px;
+  }
 }
 .contact h2 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--display-weight);
   font-size: clamp(2.2rem, 4.5vw, 3.75rem);
   letter-spacing: -0.8px;
   line-height: 1.3;
@@ -557,43 +607,69 @@
 .contact > a:hover {
   color: var(--cv-accent);
 }
+@media (min-width: 901px) {
+  /* Name and actions on the left, the window on the right. */
+  .heroRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 56px;
+    padding: 0 25px 0 90px;
+  }
+  .heroRow .intro {
+    text-align: left;
+    padding: 8px 0 0;
+  }
+  .heroRow .introText {
+    margin: 0;
+  }
+  .heroRow .introActions,
+  .heroRow .contents {
+    justify-content: flex-start;
+  }
+  .heroRow .windowPosition {
+    margin-top: 0;
+  }
+  .heroRow .introRole {
+    font-size: 1.0625rem;
+  }
+  .projectGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+    align-items: start;
+  }
+  .sectionPair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 48px;
+    margin: 56px 25px 0 118px;
+  }
+  .sectionPair > .section {
+    margin: 0;
+  }
+}
 @media (max-width: 900px) {
-  .identity {
-    left: 36px;
-  }
-  .download {
-    right: 36px;
-  }
   .page {
-    padding-top: 220px;
+    padding-top: 112px;
   }
 }
 @media (max-width: 600px) {
   .page {
-    padding: 218px 16px 0;
-  }
-  .identity {
-    left: 26px;
-    top: 100px;
-    font-size: 0.6875rem;
-    gap: 12px;
-  }
-  .name {
-    font-size: 0.75rem;
-  }
-  .identityNote {
-    font-size: 0.6875rem;
-  }
-  .download {
-    top: 102px;
-    right: 26px;
-    font-size: 0.75rem;
+    padding: 104px 16px 0;
   }
   .intro {
-    padding: 32px 18px 0;
+    padding: 16px 8px 0;
   }
   .intro h1 {
-    font-size: clamp(2.2rem, 4.5vw, 3.75rem);
+    font-size: clamp(2.4rem, 11vw, 3.75rem);
+  }
+  .introRole {
+    font-size: 1rem;
+  }
+  .downloadButton {
+    width: 100%;
+    justify-content: center;
   }
   .introText {
     font-size: 1rem;
@@ -691,6 +767,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .contactPlane {
+    animation: none;
+  }
+  .flightMarker,
   .page,
   .plus,
   .externalArrow,
@@ -711,15 +791,17 @@
     background: white;
     color: #222;
   }
-  .identity {
-    position: static;
-    margin-bottom: 18px;
-  }
-  .download,
+  .introActions,
   .windowPosition,
   .contents,
-  .routeStart {
+  .routeStart,
+  .flightMarker,
+  .contactPlane {
     display: none;
+  }
+  .heroRow {
+    display: block;
+    padding: 0;
   }
   .content {
     max-width: none;

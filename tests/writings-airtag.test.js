@@ -8,7 +8,7 @@ const articleMarkdown = fs.readFileSync('content/writings/how-airtag-works.md', 
 const writingRoute = fs.readFileSync('app/[slug]/page.tsx', 'utf8');
 
 test('AirTag article page exists with correct metadata', () => {
-  assert.match(articleMarkdown, /title: "How AirTag Works\?"/);
+  assert.match(articleMarkdown, /title: "How AirTag Works"$/m);
   assert.match(articleMarkdown, /category: "Technology"/);
   assert.match(articleMarkdown, /displayDate: "Jul 27, 2026"/);
   assert.match(writingRoute, /generateStaticParams/);

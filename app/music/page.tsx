@@ -43,15 +43,13 @@ const platforms = [
 export default function MusicPage() {
   return (
     <main>
-      <header className="page-header">
+      <header className="page-header compact-header">
         <div className="container">
           <span className="section-label reveal-up" style={revealDelay('0ms')}>
             Music
           </span>
           <h1 className="page-title reveal-up" style={revealDelay('80ms')}>
-            Tunes by
-            <br />
-            <em>Gökdeniz.</em>
+            Tunes by <em>Gökdeniz.</em>
           </h1>
           <p className="page-sub reveal-up" style={revealDelay('160ms')}>
             I also have two published songs. You can listen on Spotify, Deezer, and YouTube Music.

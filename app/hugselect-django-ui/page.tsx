@@ -67,6 +67,16 @@ export default function HugSelectDjangoUiPage() {
             of 69,000 Hugging Face model records and keeps the evidence used to rank, compare, and explain candidates.
           </p>
 
+          <figure className="post-figure">
+            <img
+              src="/projects/hugselect-pipeline.png"
+              width={1593}
+              height={585}
+              alt="HugSelect pipeline: an offline knowledge base built from Hugging Face metadata and community evidence feeds an online engine that extracts requirements, ranks models, checks availability and explains the results, producing ranked recommendations, comparisons, Decision Stress views and PDF reports."
+            />
+            <figcaption>HugSelect data collection and decision-support pipeline.</figcaption>
+          </figure>
+
           <h2>What The System Does</h2>
           <ul>
             <li>Accepts natural-language model-selection requests and explicit MoSCoW priorities.</li>
@@ -151,6 +161,19 @@ export default function HugSelectDjangoUiPage() {
           <p>
             <strong>Status:</strong> Internship project completed. HugSelect v1.0.1 is described as a revised software
             release with reproducibility artifacts.
+          </p>
+          <p>
+            <strong>Publication:</strong> I am the first author of the accompanying software paper, currently in minor
+            revision at <em>SoftwareX</em>. The software is archived on Zenodo:{' '}
+            <a
+              href="https://doi.org/10.5281/zenodo.22210820"
+              className="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              doi.org/10.5281/zenodo.22210820
+            </a>
+            .
           </p>
 
           <div className="related-link-card">

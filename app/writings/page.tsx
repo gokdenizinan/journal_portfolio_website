@@ -18,15 +18,13 @@ export default function WritingsPage() {
 
   return (
     <main>
-      <header className="page-header">
+      <header className="page-header compact-header">
         <div className="container">
           <span className="section-label reveal-up" style={revealDelay('0ms')}>
             Writings
           </span>
           <h1 className="page-title reveal-up" style={revealDelay('80ms')}>
-            Things I&apos;ve learned,
-            <br />
-            <em>written down.</em>
+            Things I&apos;ve learned, <em>written down.</em>
           </h1>
           <p className="page-sub reveal-up" style={revealDelay('160ms')}>
             Long-form essays and shorter notes on music, systems, language, and small curiosities.

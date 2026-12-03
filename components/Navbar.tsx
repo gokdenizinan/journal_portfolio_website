@@ -3,15 +3,19 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { navItems } from '@/lib/site';
+import { homeSections, navItems } from '@/lib/site';
 
 type NavItem = (typeof navItems)[number];
+
+function isHomeSection(value: string): boolean {
+  return (homeSections as readonly string[]).includes(value);
+}
 
 function isActive(pathname: string, hash: string, match: string): boolean {
   const normalizedPathname = pathname.replace(/\.html$/, '');
   const isHome = normalizedPathname === '/' || normalizedPathname === '/index';
 
-  if (match === 'work' || match === 'about') {
+  if (isHomeSection(match)) {
     return isHome && hash === `#${match}`;
   }
   if (match === 'writings') {
@@ -60,7 +64,7 @@ export function Navbar() {
       setActiveHash(hash);
 
       if (!hash) return;
-      if (!isHome || (hash !== '#about' && hash !== '#work')) return;
+      if (!isHome || !isHomeSection(hash.slice(1))) return;
 
       const target = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (!target) return;
