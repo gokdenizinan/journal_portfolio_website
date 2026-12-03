@@ -8,7 +8,7 @@
   @page {
     size: A4;
     margin: 16mm 17mm 17mm;
-    @bottom-left { content: "Gökdeniz İnan · Curriculum Vitae · November 2026"; font: 7.5pt Charter, Georgia, serif; color: #6b7280; }
+    @bottom-left { content: "Gökdeniz İnan · Curriculum Vitae · December 2026"; font: 7.5pt Charter, Georgia, serif; color: #6b7280; }
     @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt Charter, Georgia, serif; color: #6b7280; }
   }
   :root {
@@ -112,6 +112,22 @@
 <section>
   <h2>Selected Projects</h2>
   <div class="entry">
+    <div class="row"><span class="left"><span class="title">gokdeniz-books</span> — cross-ecosystem e-reader sync server</span><span class="right">Dec 2026</span></div>
+    <div class="row"><span class="left sub">Self-hosted library and reading-progress server</span><span class="right meta"><a class="link" href="https://github.com/gokdenizinan/gokdeniz-books">GitHub</a> · Python, FastAPI, SQLite, Docker</span></div>
+    <ul>
+      <li>Unified Kobo Stock Nickel Sync API (4.38+ OIDC, entitlements, KEPUB delivery), KOReader/CrossPoint KOSync, and OPDS behind a drag-and-drop web UI with automatic kepubify conversion and partial-MD5 hash matching.</li>
+      <li>Built a bidirectional DOM-aware EPUB/KEPUB translator mapping CrossPoint XPaths to KoboSpan anchors via visible-character offsets and spine-shift reconciliation for paragraph-exact cross-device sync.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span class="left"><span class="title">CrossPoint Reader &amp; Free-Ink SDK</span> — open-source embedded contributions</span><span class="right">Dec 2026</span></div>
+    <div class="row"><span class="left sub">ESP32-C3 e-reader firmware and BLE/Wi-Fi stack</span><span class="right meta"><a class="link" href="https://github.com/Free-Ink/freeink-sdk/pull/241">freeink-sdk#241</a> · <a class="link" href="https://github.com/crosspoint-reader/crosspoint-reader/pull/4692">#4692</a> · <a class="link" href="https://github.com/crosspoint-reader/crosspoint-reader/pull/4693">#4693</a> · C++</span></div>
+    <ul>
+      <li>Implemented BLE HID keyboard pairing and input (LE Secure Connections, live 6-digit MITM passkey, Just-Works fallback, RPA bonding, Boot Protocol 0x2A22, NKRO parsing; 780 host checks).</li>
+      <li>Added WPA2-Enterprise (802.1X) Wi-Fi (PEAP/MSCHAPv2, EAP-TTLS, optional SD CA pinning, RADIUS domain check, NVS credential isolation, GoogleTest suite); verified on Xteink X4 hardware.</li>
+    </ul>
+  </div>
+  <div class="entry">
     <div class="row"><span class="left"><span class="title">Momentum Grids</span> — founder and developer</span><span class="right">Jul 2026 – Present</span></div>
     <div class="row"><span class="left sub">Habit-tracking iOS app and web service</span><span class="right meta"><a class="link" href="https://momentumgrids.com">momentumgrids.com</a> · <a class="link" href="https://apps.apple.com/app/momentum-grids-habit-tracker/id6797536141">App Store</a></span></div>
     <ul>
@@ -153,7 +169,7 @@
   <dl class="skills">
     <dt>Programming</dt><dd>Python, Swift, Java, C++, SQL, R</dd>
     <dt>AI and data</dt><dd>Hugging Face Hub, Elasticsearch, statistical modelling in R, data management</dd>
-    <dt>Software</dt><dd>Django and Django REST Framework, SwiftUI, PostgreSQL, Docker, Git, GitHub Actions, automated testing, AI-assisted development (Claude Code, Codex)</dd>
+    <dt>Software</dt><dd>Django, FastAPI, SwiftUI, PostgreSQL, SQLite, Docker, ESP-IDF / NimBLE, Git, GitHub Actions, automated testing, AI-assisted development (Claude Code, Codex)</dd>
     <dt>Design</dt><dd>Rhino3D, Grasshopper, 3D printing, ArcGIS Pro</dd>
     <dt>Languages</dt><dd>Turkish (native), English (C1), German (A2)</dd>
   </dl>
