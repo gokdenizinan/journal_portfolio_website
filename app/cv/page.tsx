@@ -13,6 +13,14 @@ export const metadata: Metadata = {
 };
 
 const projectLinks: Record<string, { href: string; label: string }> = {
+  "gokdeniz-books": {
+    href: "https://github.com/gokdenizinan/gokdeniz-books",
+    label: "View on GitHub",
+  },
+  "CrossPoint Reader & Free-Ink SDK": {
+    href: "https://github.com/crosspoint-reader/crosspoint-reader/pull/4692",
+    label: "View on GitHub",
+  },
   "HugSelect Django UI": {
     href: "/hugselect-django-ui.html",
     label: "Explore project",

@@ -1,5 +1,26 @@
 export const cvProjects = [
   {
+    role: "gokdeniz-books",
+    company: "Self-Hosted Sync Server — Python, FastAPI, SQLite, Docker",
+    period: "Dec 2026",
+    items: [
+      "Built a self-hosted e-book library and sync backend uniting Kobo Stock Nickel Sync API (4.38+ OIDC, entitlements, KEPUB delivery), KOReader/CrossPoint KOSync, and OPDS behind a drag-and-drop web UI.",
+      "Automated EPUB-to-KEPUB conversion (kepubify), cover extraction, spine indexing, and partial-MD5 hash matching for both newly uploaded and pre-existing side-loaded books.",
+      "Designed a bidirectional DOM-aware EPUB/KEPUB position translator mapping CrossPoint XPaths to KoboSpan anchors via visible-character offsets and spine-shift reconciliation.",
+    ],
+  },
+  {
+    role: "CrossPoint Reader & Free-Ink SDK",
+    company:
+      "Open-Source Embedded Contributions — C++, ESP32-C3, ESP-IDF, NimBLE",
+    period: "Dec 2026",
+    items: [
+      "Implemented BLE HID keyboard support (Free-Ink/freeink-sdk#241, crosspoint-reader#4692): LE Secure Connections with live 6-digit MITM passkey display, Just-Works fallback, RPA identity bonding, Boot Protocol (0x2A22), split-report NKRO bitmap parsing, and 780 passing host unit tests.",
+      "Added generic WPA2-Enterprise (802.1X) Wi-Fi support (crosspoint-reader#4693): automatic Enterprise AP detection, PEAP/MSCHAPv2 and EAP-TTLS, optional SD-card CA pinning and RADIUS domain verification, NVS credential isolation, and GoogleTest coverage.",
+      "Verified both stacks end-to-end on real Xteink X4 (ESP32-C3) hardware with a Logitech MX Keys S and university eduroam/campus RADIUS infrastructure.",
+    ],
+  },
+  {
     role: "HugSelect Django UI",
     company:
       "Wageningen University — Python, Django, Elasticsearch, Hugging Face",
