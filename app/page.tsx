@@ -8,10 +8,10 @@ import { getLatestFeaturedEssays, getSmallNotes } from '@/lib/writings';
 import { site } from '@/lib/site';
 
 const heroFacts = [
-  { value: '3.96 / 4.0', label: 'GPA, High Honor every semester' },
   { value: 'SoftwareX', label: 'First-author paper, in minor revision' },
   { value: 'Wageningen', label: 'Student researcher, summer 2026' },
   { value: 'App Store', label: 'Momentum Grids, live since Sept 2026' },
+  { value: '3.96 / 4.0', label: 'GPA, High Honor every semester' },
 ];
 
 const personJsonLd = {
