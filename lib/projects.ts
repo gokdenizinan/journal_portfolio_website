@@ -71,7 +71,7 @@ export const projects: Project[] = [
       'A habit tracker that shows each habit as a year-long grid. Designed, built and shipped end to end; on the App Store since September 2026.',
     highlights: [
       'Native SwiftUI app with widgets, Live Activities, Siri shortcuts and offline sync.',
-      'Django REST API shared by the iOS app and the web app.',
+      'Django REST API shared by the iOS app, the web app and a terminal CLI.',
       '1,800+ automated tests and CI-gated releases; English and Turkish, Dynamic Type and VoiceOver.',
     ],
     technologies: ['SwiftUI', 'Django', 'PostgreSQL', 'iOS'],
@@ -108,6 +108,15 @@ export const projects: Project[] = [
     ],
     published: '2026-12-02',
     tier: 'featured',
+  },
+  {
+    title: 'Momentum Terminal',
+    description:
+      'Open-source terminal companion to Momentum Grids: a full-window focus timer whose sessions sync with the iOS and web apps. One Python file, installed with Homebrew.',
+    technologies: ['Python', 'CLI', 'Homebrew'],
+    githubUrl: 'https://github.com/gokdenizinan/momentum-cli',
+    published: '2026-11-18',
+    tier: 'other',
   },
   {
     title: 'gokdeniz-books',

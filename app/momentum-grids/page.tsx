@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { MomentumTerminalWindow } from '@/components/MomentumTerminalWindow';
 import { ReadingProgress } from '@/components/ReadingProgress';
 import { projects } from '@/lib/projects';
 import { revealDelay } from '@/lib/styles';
@@ -124,6 +125,40 @@ export default function MomentumGridsPage() {
               </section>
             ))}
           </div>
+
+          <h2 id="terminal">Momentum Terminal</h2>
+          <p>
+            Most of my studying happens at a laptop, so I also built a companion command-line app. I pick a course,
+            start a focus timer from the terminal, and the session is saved to the same account as the iPhone app and
+            the website: a timer started here shows up on the phone, and the other way round.
+          </p>
+          <MomentumTerminalWindow />
+          <ul>
+            <li>
+              <strong>One file, no dependencies.</strong> A single Python 3.9+ script using only the standard library,
+              installed with Homebrew on macOS and Linux.
+            </li>
+            <li>
+              <strong>Same API as the app.</strong> It talks to the Django REST API behind the iOS app, so focus
+              sessions per course and habit logs stay in one place.
+            </li>
+            <li>
+              <strong>Browser sign-in.</strong> The terminal shows a short code that is approved in the
+              browser; refresh tokens are rotated under a file lock so two commands never race. 255 automated tests.
+            </li>
+          </ul>
+          <p>
+            <code className="terminal-install">brew install gokdenizinan/tap/momentum</code>
+            <br />
+            <Link
+              href="https://github.com/gokdenizinan/momentum-cli"
+              className="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source code on GitHub ↗
+            </Link>
+          </p>
 
           <h2>Design decisions</h2>
           <ul>
