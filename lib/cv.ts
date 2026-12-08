@@ -12,7 +12,7 @@ export const cvProjects = [
   {
     role: "CrossPoint Reader & Free-Ink SDK",
     company:
-      "Open-Source Embedded Contributions — C++, ESP32-C3, ESP-IDF, NimBLE",
+      "Open-Source Pull Requests (under review) — C++, ESP32-C3, ESP-IDF, NimBLE",
     period: "Dec 2026",
     items: [
       "Implemented BLE HID keyboard support (Free-Ink/freeink-sdk#241, crosspoint-reader#4692): LE Secure Connections with live 6-digit MITM passkey display, Just-Works fallback, RPA identity bonding, Boot Protocol (0x2A22), split-report NKRO bitmap parsing, and 780 passing host unit tests.",
