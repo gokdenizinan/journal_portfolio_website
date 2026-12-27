@@ -53,7 +53,7 @@ export default function HugSelectDjangoUiPage() {
             </div>
           ) : null}
           </div>
-          <Stage scene="filter" className="post-stage" label="A field of small squares in which a few stand out, like models that match a request." />
+          <Stage scene="request" className="post-stage" label="A request form made of squares: a model that writes text, is open and well liked, with one wish marked must, one should and one could." />
         </div>
       </header>
 

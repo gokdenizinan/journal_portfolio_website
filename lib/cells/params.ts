@@ -6,9 +6,11 @@ export type CellParams = {
   text: string;
   pin: string;
   must: number;
+  /** Whether today's habit is marked done. */
+  done: boolean;
 };
 
-const values: CellParams = { text: 'Hello, e-paper', pin: '204816', must: 0 };
+const values: CellParams = { text: 'Hello, e-paper', pin: '204816', must: 0, done: false };
 const listeners = new Set<() => void>();
 let version = 0;
 

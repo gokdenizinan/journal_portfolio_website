@@ -1,3 +1,4 @@
+import { wordWidth, write } from './letters';
 import type { CellParams } from './params';
 import { rankFor } from './rank';
 import { parseRange, stripLayout, weekCount, weekIndex } from './weeks';
@@ -183,19 +184,115 @@ function portrait(env: SceneEnv): Frame {
   return frame;
 }
 
-function field(env: SceneEnv, filtered: boolean): Frame {
-  const { cols, rows } = board(env, Math.round(env.count * 0.98));
-  const random = seeded(11);
-  const builder = new Builder();
-  for (let y = 0; y < rows; y += 1) {
-    for (let x = 0; x < cols; x += 1) {
-      const roll = random();
-      const kept = roll > 0.94;
-      const size = filtered ? (kept ? 0.94 : 0.2) : 0.42 + random() * 0.42;
-      builder.add(x, y, size, filtered && kept ? colour.blue : colour.ink);
-    }
+/** A box outline with its corners taken off. */
+function outline(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+  ctx.fillRect(x + 1, y, w - 2, 1);
+  ctx.fillRect(x + 1, y + h - 1, w - 2, 1);
+  ctx.fillRect(x, y + 1, 1, h - 2);
+  ctx.fillRect(x + w - 1, y + 1, 1, h - 2);
+}
+
+/** A filled box with round corners of whole pixels; `clear` cuts it out instead. */
+function rounded(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, clear = false) {
+  for (let row = 0; row < h; row += 1) {
+    const fromEdge = Math.min(row, h - 1 - row);
+    const dy = r - fromEdge - 0.5;
+    const inset = dy > 0 ? Math.round(r - Math.sqrt(r * r - dy * dy)) : 0;
+    if (clear) ctx.clearRect(x + inset, y + row, w - inset * 2, 1);
+    else ctx.fillRect(x + inset, y + row, w - inset * 2, 1);
   }
-  return builder.done(cols, rows, 'field');
+}
+
+/** A disc of whole pixels, without the soft rim a canvas arc would leave. */
+function disc(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {
+  for (let dy = -Math.floor(r); dy <= r; dy += 1) {
+    const half = Math.floor(Math.sqrt(r * r + r - dy * dy));
+    ctx.fillRect(cx - half, cy + dy, half * 2 + 1, 1);
+  }
+}
+
+/** The name, drawn: a face hugging the one model it selected. */
+function hug(): Frame {
+  return drawn(75, 73, 'hug', (ctx) => {
+    ctx.fillStyle = css(colour.ink);
+    disc(ctx, 37, 33, 33);
+    ctx.fillStyle = css(colour.cream);
+    disc(ctx, 37, 33, 30);
+    // Happy, closed eyes
+    ctx.fillStyle = css(colour.ink);
+    for (const left of [18, 44]) {
+      ctx.fillRect(left + 3, 22, 6, 3);
+      ctx.fillRect(left + 1, 23, 3, 4);
+      ctx.fillRect(left + 8, 23, 3, 4);
+      ctx.fillRect(left, 25, 2, 4);
+      ctx.fillRect(left + 10, 25, 2, 4);
+    }
+    // Cheeks
+    ctx.fillStyle = css(colour.ember);
+    ctx.fillRect(11, 32, 7, 4);
+    ctx.fillRect(57, 32, 7, 4);
+    // Smile
+    ctx.fillStyle = css(colour.ink);
+    ctx.fillRect(26, 32, 23, 2);
+    ctx.fillRect(27, 34, 21, 2);
+    ctx.fillRect(29, 36, 17, 2);
+    ctx.fillRect(32, 38, 11, 1);
+    // The chosen model
+    ctx.fillStyle = css(colour.ink);
+    ctx.fillRect(22, 43, 31, 30);
+    ctx.fillRect(18, 51, 39, 18);
+    ctx.fillStyle = css(colour.blue);
+    ctx.fillRect(24, 45, 27, 26);
+    ctx.fillStyle = css(colour.cream);
+    for (let i = 0; i < 5; i += 1) ctx.fillRect(30 + i, 57 + i, 1, 4);
+    for (let i = 0; i < 9; i += 1) ctx.fillRect(35 + i, 60 - i, 1, 4);
+    // Arms around it
+    for (const flip of [false, true]) {
+      const box = (x: number, y: number, w: number, h: number) => ctx.fillRect(flip ? 75 - x - w : x, y, w, h);
+      ctx.fillStyle = css(colour.ink);
+      box(7, 50, 14, 20);
+      box(9, 48, 10, 24);
+      box(18, 52, 13, 5);
+      box(18, 58, 11, 5);
+      box(18, 64, 9, 5);
+      ctx.fillStyle = css(colour.gold);
+      box(9, 50, 10, 20);
+      box(18, 53, 11, 3);
+      box(18, 59, 9, 3);
+      box(18, 65, 7, 3);
+    }
+  });
+}
+
+/**
+ * The request form: the task in words, then three wishes. Their colours are the
+ * ones the ranking uses next for task fit, licence and community evidence.
+ */
+function request(): Frame {
+  const cols = 116;
+  return drawn(cols, 100, 'request', (ctx) => {
+    ctx.fillStyle = css(colour.ink);
+    outline(ctx, 0, 0, cols, 42);
+    write(ctx, 'Find a model that', 6, 6);
+    write(ctx, 'writes text, is open', 6, 17);
+    write(ctx, 'and well liked', 6, 28);
+    ctx.fillStyle = css(colour.blue);
+    ctx.fillRect(6 + wordWidth('and well liked') + 3, 27, 2, 9);
+    const wishes: [string, string, RGB, RGB][] = [
+      ['must', 'writes text', colour.ink, colour.yellow],
+      ['should', 'apache-2.0', colour.blue, colour.cream],
+      ['could', 'well liked', colour.cream, colour.ink],
+    ];
+    wishes.forEach(([priority, wish, back, front], index) => {
+      const top = 52 + index * 17;
+      ctx.fillStyle = css(colour.ink);
+      write(ctx, priority, 0, top + 3);
+      ctx.fillStyle = css(back);
+      ctx.fillRect(40, top, cols - 40, 13);
+      ctx.fillStyle = css(front);
+      write(ctx, wish, 45, top + 3);
+    });
+  });
 }
 
 function rank(env: SceneEnv): Frame {
@@ -242,14 +339,62 @@ function paper(): Frame {
   });
 }
 
-function one(env: SceneEnv): Frame {
-  const side = Math.floor(Math.sqrt(env.count));
-  const random = seeded(3);
-  const builder = new Builder();
-  for (let y = 0; y < side; y += 1) {
-    for (let x = 0; x < side; x += 1) builder.add(x, y, 1, mix(colour.ember, colour.gold, random() * 0.16));
-  }
-  return builder.done(side, side, 'one');
+/** The app on a phone. Today's square follows the button on the page. */
+function habit(env: SceneEnv): Frame {
+  const done = env.params.done;
+  const random = seeded(17);
+  const night: RGB = [62, 50, 42];
+  return drawn(74, 134, 'habit', (ctx) => {
+    // Phone
+    ctx.fillStyle = css(colour.cream);
+    rounded(ctx, 0, 0, 74, 134, 13);
+    rounded(ctx, 2, 2, 70, 130, 11, true);
+    rounded(ctx, 28, 6, 18, 4, 2);
+    // Habit and streak
+    write(ctx, 'Reading', 10, 19);
+    ctx.fillStyle = css(mix(night, colour.cream, 0.6));
+    write(ctx, done ? '11 days' : '10 days', 10, 32);
+    // Today
+    ctx.fillStyle = css(done ? colour.ember : night);
+    rounded(ctx, 10, 46, 54, 15, 4);
+    ctx.fillStyle = css(done ? colour.ink : colour.cream);
+    if (done) {
+      for (let i = 0; i < 3; i += 1) ctx.fillRect(20 + i, 53 + i, 1, 2);
+      for (let i = 0; i < 5; i += 1) ctx.fillRect(23 + i, 54 - i, 1, 2);
+      write(ctx, 'Done', 32, 50);
+    } else {
+      write(ctx, 'Not yet', 37 - Math.floor(wordWidth('Not yet') / 2), 50);
+    }
+    // Eleven weeks, one square a day, today in the last column
+    for (let week = 0; week < 11; week += 1) {
+      for (let day = 0; day < 7; day += 1) {
+        const x = 10 + week * 5;
+        const y = 71 + day * 5;
+        const last = week === 10;
+        const kept = random() < 0.6 + week * 0.04;
+        if (last && day > 3) {
+          ctx.fillStyle = css(night);
+          ctx.fillRect(x + 1, y + 1, 2, 2);
+        } else if (last && day === 3 && !done) {
+          ctx.fillStyle = css(colour.cream);
+          ctx.fillRect(x, y, 4, 4);
+          ctx.clearRect(x + 1, y + 1, 2, 2);
+        } else {
+          ctx.fillStyle = css(last && day === 3 ? colour.yellow : kept || last ? colour.ember : night);
+          ctx.fillRect(x, y, 4, 4);
+        }
+      }
+    }
+    // Tab bar
+    ctx.fillStyle = css(colour.ember);
+    for (let i = 0; i < 9; i += 1) ctx.fillRect(15 + (i % 3) * 3, 115 + Math.floor(i / 3) * 3, 2, 2);
+    ctx.fillStyle = css(mix(night, colour.cream, 0.45));
+    ctx.fillRect(36, 115, 2, 8);
+    ctx.fillRect(33, 118, 8, 2);
+    ctx.fillRect(51, 115, 2, 8);
+    ctx.fillRect(54, 116, 2, 7);
+    ctx.fillRect(57, 115, 2, 8);
+  });
 }
 
 function year(env: SceneEnv): Frame {
@@ -280,7 +425,7 @@ function year(env: SceneEnv): Frame {
 
 function quest(env: SceneEnv): Frame {
   const image = env.images.quest;
-  if (!image) return one(env);
+  if (!image) return habit(env);
   // One square per game pixel. Fewer squares means a tighter crop, never a blur.
   const cols = env.narrow ? 84 : image.width;
   const rows = env.narrow ? 49 : image.height;
@@ -623,11 +768,11 @@ export type SceneId = keyof typeof scenes;
 
 export const scenes = {
   portrait,
-  field: (env: SceneEnv) => field(env, false),
-  filter: (env: SceneEnv) => field(env, true),
+  hug,
+  request,
   rank,
   paper,
-  one,
+  habit,
   year,
   quest,
   pin,
@@ -653,4 +798,9 @@ export const scenes = {
 } satisfies Record<string, (env: SceneEnv) => Frame>;
 
 /** Scenes that read a value the visitor can change. */
-export const paramOf: Partial<Record<SceneId, keyof CellParams>> = { rank: 'must', pin: 'pin', type: 'text' };
+export const paramOf: Partial<Record<SceneId, keyof CellParams>> = {
+  rank: 'must',
+  pin: 'pin',
+  type: 'text',
+  habit: 'done',
+};

@@ -72,7 +72,8 @@ h1, h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-
   height: 100%;
   pointer-events: none;
 }
-.stage { position: relative; }
+/* Pressing a drawing blows its squares apart; it shouldn't select or call out anything. */
+.stage { position: relative; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
 .reveal-up { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {

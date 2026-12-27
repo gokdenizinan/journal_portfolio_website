@@ -111,6 +111,7 @@
 .rankLabels span[data-dropped] { opacity: 0.4; }
 
 /* Typing demo */
+.habitDemo { align-self: flex-start; min-width: 13.5rem; margin-top: 26px; }
 .typeDemo { display: block; max-width: 31rem; margin-top: 28px; }
 .typeDemo span { display: block; margin-bottom: 8px; font-weight: 600; }
 .typeDemo input {

@@ -128,6 +128,8 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
   let stage: HTMLElement | null = null;
   let stageX = 0;
   let stageY = 0;
+  let stageW = 0;
+  let stageH = 0;
   let key = '';
   let family = '';
   let cell = 8;
@@ -138,6 +140,8 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
   let chapterBeat: HTMLElement | null = null;
 
   const pointer = { x: -1e4, y: -1e4, power: 0, inside: false };
+  /** True while a drawing is being pressed: the squares there stay blown apart. */
+  let pressed = false;
   let frame = 0;
   let last = 0;
 
@@ -278,6 +282,8 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     }
     stageX = box.left;
     stageY = box.top;
+    stageW = box.width;
+    stageH = box.height;
 
     const width = Math.round(box.width);
     const height = Math.round(box.height);
@@ -323,7 +329,11 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     const px = pointer.x - stageX;
     const py = pointer.y - stageY;
     const touch = pointer.power > 0.01 && !reduced.matches;
-    const lens = hasUnder && pointer.inside && !reduced.matches;
+    // Neither of these is scroll-driven movement: the lens changes colour in place, and
+    // the blast is small, local and asked for. Both stay on with reduced motion.
+    const lens = hasUnder && pointer.inside;
+    const blast = pressed;
+    const blastReach = Math.max(80, Math.min(stageW, stageH) * 0.2);
     const settleSize = 1 - Math.exp(-dt * 9);
     const settleTone = 1 - Math.exp(-dt * 7);
 
@@ -348,14 +358,36 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
         }
       }
       if (!held) {
-        const dx = tx[i] - x[i];
-        const dy = ty[i] - y[i];
+        let goalX = tx[i];
+        let goalY = ty[i];
+        if (blast) {
+          const ox = goalX - px;
+          const oy = goalY - py;
+          const d = Math.hypot(ox, oy);
+          if (d < blastReach) {
+            // Everyone gets a different kick, so it breaks into debris instead of opening a neat ring.
+            const kick = (stiff[i] - 46) / 60;
+            const angle = (d < 1 ? bend[i] : Math.atan2(oy, ox)) + bend[i] * 0.09;
+            const away = d + blastReach * (0.3 + kick * kick * 1.5) * Math.sqrt(1 - d / blastReach);
+            goalX = px + Math.cos(angle) * away;
+            goalY = py + Math.sin(angle) * away;
+          }
+        }
+        const dx = goalX - x[i];
+        const dy = goalY - y[i];
         const k = stiff[i];
         const drag = 1.72 * Math.sqrt(k);
         vx[i] += (k * dx - drag * vx[i] - bend[i] * dy) * dt;
         vy[i] += (k * dy - drag * vy[i] + bend[i] * dx) * dt;
         x[i] += vx[i] * dt;
         y[i] += vy[i] * dt;
+        // Land exactly on the spot: a leftover tenth of a pixel would make the gaps uneven.
+        if (Math.abs(dx) + Math.abs(dy) < 0.4 && Math.abs(vx[i]) + Math.abs(vy[i]) < 6) {
+          x[i] = goalX;
+          y[i] = goalY;
+          vx[i] = 0;
+          vy[i] = 0;
+        }
         s[i] += (size - s[i]) * settleSize;
         const seen = lens && near > 0.12;
         for (let k3 = i * 3; k3 < i * 3 + 3; k3 += 1) {
@@ -438,6 +470,18 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     pointer.y = event.clientY;
     pointer.power = 1.6;
     pointer.inside = event.pointerType !== 'touch';
+    const target = event.target as Element | null;
+    pressed =
+      event.button === 0 &&
+      Boolean(stage && target && stage.contains(target)) &&
+      stage?.dataset.scene !== 'weeks' &&
+      !target?.closest('a, button, input');
+    wake();
+  }
+
+  function releasePointer() {
+    if (!pressed) return;
+    pressed = false;
     wake();
   }
 
@@ -460,6 +504,9 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
   window.addEventListener('resize', resize);
   window.addEventListener('pointermove', movePointer, { passive: true });
   window.addEventListener('pointerdown', pressPointer, { passive: true });
+  window.addEventListener('pointerup', releasePointer);
+  window.addEventListener('pointercancel', releasePointer);
+  window.addEventListener('blur', releasePointer);
   document.documentElement.addEventListener('pointerleave', leavePointer);
   document.addEventListener('focusin', focusBeat);
 
@@ -487,6 +534,9 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     window.removeEventListener('resize', resize);
     window.removeEventListener('pointermove', movePointer);
     window.removeEventListener('pointerdown', pressPointer);
+    window.removeEventListener('pointerup', releasePointer);
+    window.removeEventListener('pointercancel', releasePointer);
+    window.removeEventListener('blur', releasePointer);
     document.documentElement.removeEventListener('pointerleave', leavePointer);
     document.removeEventListener('focusin', focusBeat);
   };

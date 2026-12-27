@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PinTicker, RankControls, RankLabels, TypeDemo } from '@/components/CellDemos';
+import { HabitDemo, PinTicker, RankControls, RankLabels, TypeDemo } from '@/components/CellDemos';
 import { Stage } from '@/components/Stage';
 import { projectScenes, writingScenes } from '@/lib/cells/drawings';
 import { getOtherProjects, getProjectLinks, projects, type Project } from '@/lib/projects';
@@ -81,30 +81,31 @@ export default function HomePage() {
           <img src={site.portrait} width={720} height={900} alt="" className={styles.portraitPhoto} />
         </Stage>
         <p className={styles.hint}>
-          This portrait and every drawing below are made of the same few thousand squares. Run the pointer over them.
+          This portrait and every drawing below are made of the same few thousand squares. Press and hold to blow them
+          apart.
         </p>
       </section>
 
       <section className={styles.chapter} id="research" data-chapter data-ground="yellow" aria-labelledby="hugselect">
         <div className={styles.side}>
           <Stage
-            scene="field"
+            scene="hug"
             className={styles.board}
-            label="A field of squares standing for 69,000 models. It thins out to a few, which then line up as a ranked bar chart, and at the end form a paper."
+            label="Drawings made of squares: a smiling face hugging one selected model, a request form with must, should and could, a ranked bar chart, and a paper."
           >
             <RankLabels />
           </Stage>
         </div>
         <div className={styles.beats}>
-          <div className={styles.beat} data-beat="field">
+          <div className={styles.beat} data-beat="hug">
             <p className={styles.kind}>Research, Wageningen University, 2026</p>
             <h2 id="hugselect">HugSelect</h2>
             <p>
               Hugging Face lists far more models than anyone can compare by hand. HugSelect helps researchers choose,
-              working from a snapshot of 69,000 of them. Each square here stands for a handful.
+              working from a snapshot of 69,000 of them.
             </p>
           </div>
-          <div className={styles.beat} data-beat="filter">
+          <div className={styles.beat} data-beat="request">
             <h3>Say what you need</h3>
             <p>
               You describe the task in your own words and mark what you must, should or could have. Hard limits remove
@@ -141,16 +142,17 @@ export default function HomePage() {
       >
         <div className={styles.side}>
           <Stage
-            scene="one"
+            scene="habit"
             className={styles.board}
-            label="One large square, which breaks into a year of small ones, and then into a pixel-art scene from the app with a soldier facing a bull."
+            label="Drawings made of squares: a phone showing a reading habit with one square per day, a whole year of days, and a pixel-art scene from the app with a soldier facing a bull."
           />
         </div>
         <div className={styles.beats}>
-          <div className={styles.beat} data-beat="one">
+          <div className={styles.beat} data-beat="habit">
             <p className={styles.kind}>iPhone app and web, 2026 to now</p>
             <h2 id="momentum">Momentum Grids</h2>
-            <p>One square is one day you kept a habit. On its own it doesn&apos;t look like much.</p>
+            <p>Every day you keep a habit fills one square. On its own it doesn&apos;t look like much.</p>
+            <HabitDemo />
           </div>
           <div className={styles.beat} data-beat="year">
             <h3>A year of them does</h3>

@@ -62,6 +62,25 @@ export function RankLabels() {
   );
 }
 
+/** Fill today's square on the phone. */
+export function HabitDemo() {
+  const [done, setDone] = useState(false);
+
+  return (
+    <button
+      type="button"
+      className={`btn-primary ${styles.habitDemo}`}
+      aria-pressed={done}
+      onClick={() => {
+        setDone(!done);
+        setCellParam('done', !done);
+      }}
+    >
+      {done ? 'Undo today' : 'Mark today as done'}
+    </button>
+  );
+}
+
 /** Type on a real keyboard, read it on the e-paper. */
 export function TypeDemo() {
   const [text, setText] = useState('Hello, e-paper');
