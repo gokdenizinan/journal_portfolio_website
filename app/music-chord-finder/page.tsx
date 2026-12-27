@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ReadingProgress } from '@/components/ReadingProgress';
+import { Stage } from '@/components/Stage';
 import { projects } from '@/lib/projects';
 import { revealDelay } from '@/lib/styles';
 
@@ -22,10 +23,11 @@ export default function MusicChordFinderPage() {
   return (
     <main>
       <ReadingProgress />
-      <header className="post-header">
-        <div className="container container-narrow">
+      <header className="post-header has-stage" data-ground="blue">
+        <div className="container">
+          <div>
           <a href="/index.html#work" className="back-link reveal-up" style={revealDelay('0ms')}>
-            ← Back to projects
+            Back to projects
           </a>
           <div className="post-header-meta reveal-up" style={revealDelay('60ms')}>
             {project.technologies.map((technology) => (
@@ -44,10 +46,12 @@ export default function MusicChordFinderPage() {
           {project.githubUrl ? (
             <div className="post-actions reveal-up" style={revealDelay('240ms')}>
               <Link href={project.githubUrl} className="btn-primary" target="_blank" rel="noopener">
-                View on GitHub ↗
+                View on GitHub
               </Link>
             </div>
           ) : null}
+          </div>
+          <Stage scene="keys" className="post-stage" label="Piano keys with C, E and G pressed: a C major chord." />
         </div>
       </header>
 

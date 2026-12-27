@@ -170,12 +170,12 @@ export function getOtherProjects(): Project[] {
 export function getProjectLinks(project: Project): (ProjectLink & { external: boolean })[] {
   const links: (ProjectLink & { external: boolean })[] = [];
 
-  if (project.slug) links.push({ label: 'Case study →', href: `/${project.slug}.html`, external: false });
-  if (project.appStoreUrl) links.push({ label: 'App Store ↗', href: project.appStoreUrl, external: true });
-  if (project.liveUrl) links.push({ label: 'Web app ↗', href: project.liveUrl, external: true });
-  if (project.githubUrl) links.push({ label: 'Code ↗', href: project.githubUrl, external: true });
+  if (project.slug) links.push({ label: 'Case study', href: `/${project.slug}.html`, external: false });
+  if (project.appStoreUrl) links.push({ label: 'App Store', href: project.appStoreUrl, external: true });
+  if (project.liveUrl) links.push({ label: 'Web app', href: project.liveUrl, external: true });
+  if (project.githubUrl) links.push({ label: 'Code', href: project.githubUrl, external: true });
   for (const link of project.extraLinks ?? []) {
-    links.push({ label: `${link.label} ↗`, href: link.href, external: true });
+    links.push({ label: link.label, href: link.href, external: true });
   }
 
   return links;

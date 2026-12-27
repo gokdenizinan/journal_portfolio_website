@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ReadingProgress } from '@/components/ReadingProgress';
+import { Stage } from '@/components/Stage';
 import { projects } from '@/lib/projects';
 import { revealDelay } from '@/lib/styles';
 
@@ -42,10 +43,11 @@ export default function CrossPointFreeInkPage() {
   return (
     <main>
       <ReadingProgress />
-      <header className="post-header">
-        <div className="container container-narrow">
+      <header className="post-header has-stage" data-ground="screen">
+        <div className="container">
+          <div>
           <a href="/index.html#work" className="back-link reveal-up" style={revealDelay('0ms')}>
-            ← Back to projects
+            Back to projects
           </a>
           <div className="post-header-meta reveal-up" style={revealDelay('60ms')}>
             {project.technologies.map((technology) => (
@@ -63,9 +65,11 @@ export default function CrossPointFreeInkPage() {
           </p>
           <div className="post-actions reveal-up" style={revealDelay('240ms')}>
             <a href="#status" className="btn-primary">
-              View the pull requests ↓
+              View the pull requests 
             </a>
           </div>
+          </div>
+          <Stage scene="wifi" className="post-stage" label="An e-paper screen made of squares showing a Wi-Fi symbol and the word eduroam." />
         </div>
       </header>
 
@@ -143,7 +147,7 @@ export default function CrossPointFreeInkPage() {
             {pullRequests.map((pr) => (
               <li key={pr.href}>
                 <a href={pr.href} target="_blank" rel="noopener noreferrer">
-                  {pr.label} ↗
+                  {pr.label}
                 </a>
                 <span>{pr.title}</span>
               </li>
@@ -159,7 +163,7 @@ export default function CrossPointFreeInkPage() {
             </p>
             <div className="post-actions related-writing-actions">
               <Link href="https://github.com/gokdenizinan/mimir" className="btn-primary" target="_blank" rel="noopener">
-                mimir. on GitHub ↗
+                mimir. on GitHub
               </Link>
               <Link href="/cv.html" className="btn-ghost">
                 See it in my CV

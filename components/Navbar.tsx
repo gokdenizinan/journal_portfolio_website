@@ -99,7 +99,7 @@ export function Navbar() {
     <>
       <nav id="navbar" className={isScrolled ? 'scrolled' : undefined}>
         <Link href="/index.html" className="nav-logo" onClick={() => setIsOpen(false)}>
-          GI
+          Gökdeniz İnan
         </Link>
         <div className="nav-links">
           {navItems.map((item) => (

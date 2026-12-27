@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
+import { Archivo, Handjet } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
+import { Cells } from '@/components/Cells';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { RevealController } from '@/components/RevealController';
 import { ScrollPositionController } from '@/components/ScrollPositionController';
 import { site } from '@/lib/site';
+
+const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
+// Letters built from squares, for dates and numbers.
+const handjet = Handjet({ subsets: ['latin', 'latin-ext'], variable: '--font-handjet', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -32,7 +38,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${archivo.variable} ${handjet.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <Script id="scroll-restoration" strategy="beforeInteractive">
           {`
@@ -44,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           `}
         </Script>
         <Navbar />
+        <Cells />
         {children}
         <Footer />
         <ScrollPositionController />

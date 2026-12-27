@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SmallNoteCard } from '@/components/SmallNoteCard';
+import { Stage } from '@/components/Stage';
 import { WritingsArchive } from '@/components/WritingsArchive';
 import { revealDelay } from '@/lib/styles';
 import { getEssays, getSmallNotes } from '@/lib/writings';
@@ -18,7 +19,7 @@ export default function WritingsPage() {
 
   return (
     <main>
-      <header className="page-header compact-header">
+      <header className="page-header" data-ground="paper">
         <div className="container">
           <span className="section-label reveal-up" style={revealDelay('0ms')}>
             Writings
@@ -29,6 +30,7 @@ export default function WritingsPage() {
           <p className="page-sub reveal-up" style={revealDelay('160ms')}>
             Long-form essays and shorter notes on music, systems, language, and small curiosities.
           </p>
+          <Stage scene="triads" pin="left" className="page-stage" label="Blocks showing the steps inside four kinds of chord." />
         </div>
       </header>
 

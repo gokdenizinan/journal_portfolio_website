@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Stage } from '@/components/Stage';
 import { revealDelay } from '@/lib/styles';
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ const platforms = [
 export default function MusicPage() {
   return (
     <main>
-      <header className="page-header compact-header">
+      <header className="page-header" data-ground="paper">
         <div className="container">
           <span className="section-label reveal-up" style={revealDelay('0ms')}>
             Music
@@ -54,6 +55,7 @@ export default function MusicPage() {
           <p className="page-sub reveal-up" style={revealDelay('160ms')}>
             I also have two published songs. You can listen on Spotify, Deezer, and YouTube Music.
           </p>
+          <Stage scene="wave" className="page-stage" label="A sound wave drawn with squares." />
         </div>
       </header>
 

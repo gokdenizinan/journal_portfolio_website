@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ReadingProgress } from '@/components/ReadingProgress';
+import { Stage } from '@/components/Stage';
+import { writingScenes } from '@/lib/cells/drawings';
 import { revealDelay } from '@/lib/styles';
 import { getAllWritings, getWritingBySlug } from '@/lib/writings';
 import { site } from '@/lib/site';
@@ -50,14 +52,15 @@ export default async function WritingPage({ params }: SlugPageProps) {
   return (
     <main>
       <ReadingProgress />
-      <header className="post-header">
-        <div className="container container-narrow">
+      <header className="post-header has-stage" data-ground="paper">
+        <div className="container">
+          <div>
           <a
             href={writing.kind === 'note' ? '/writings.html#small-notes' : '/writings.html'}
             className="back-link reveal-up"
             style={revealDelay('0ms')}
           >
-            ← Back to {writing.kind === 'note' ? 'small notes' : 'writings'}
+            Back to {writing.kind === 'note' ? 'small notes' : 'writings'}
           </a>
           <div className="post-header-meta reveal-up" style={revealDelay('60ms')}>
             <span className="post-tag">{writing.category}</span>
@@ -69,6 +72,8 @@ export default async function WritingPage({ params }: SlugPageProps) {
           <p className="post-lede reveal-up" style={revealDelay('180ms')}>
             {writing.description}
           </p>
+          </div>
+          <Stage scene={writingScenes[writing.slug] ?? 'airtag'} className="post-stage" label={`A drawing for “${writing.title}”, made of squares.`} />
         </div>
       </header>
 

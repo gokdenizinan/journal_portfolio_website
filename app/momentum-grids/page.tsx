@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MomentumTerminalWindow } from '@/components/MomentumTerminalWindow';
 import { ReadingProgress } from '@/components/ReadingProgress';
+import { Stage } from '@/components/Stage';
 import { projects } from '@/lib/projects';
 import { revealDelay } from '@/lib/styles';
 
@@ -48,10 +49,11 @@ export default function MomentumGridsPage() {
   return (
     <main>
       <ReadingProgress />
-      <header className="post-header">
-        <div className="container container-narrow">
+      <header className="post-header has-stage" data-ground="ember">
+        <div className="container">
+          <div>
           <a href="/index.html#work" className="back-link reveal-up" style={revealDelay('0ms')}>
-            ← Back to projects
+            Back to projects
           </a>
           <div className="post-header-meta reveal-up" style={revealDelay('60ms')}>
             {project.technologies.map((technology) => (
@@ -71,13 +73,15 @@ export default function MomentumGridsPage() {
           <div className="post-actions reveal-up" style={revealDelay('240ms')}>
             {project.appStoreUrl ? (
               <Link href={project.appStoreUrl} className="btn-primary" target="_blank" rel="noopener">
-                View on the App Store ↗
+                View on the App Store
               </Link>
             ) : null}
             <Link href={project.liveUrl ?? 'https://momentumgrids.com/'} className="btn-ghost" target="_blank" rel="noopener">
-              Open the web app ↗
+              Open the web app
             </Link>
           </div>
+          </div>
+          <Stage scene="year" className="post-stage" label="A year of days as squares: orange for completed, blue for frozen, dark for missed." />
         </div>
       </header>
 
@@ -156,7 +160,7 @@ export default function MomentumGridsPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Source code on GitHub ↗
+              Source code on GitHub
             </Link>
           </p>
 
@@ -200,11 +204,11 @@ export default function MomentumGridsPage() {
             <div className="post-actions related-writing-actions">
               {project.appStoreUrl ? (
                 <Link href={project.appStoreUrl} className="btn-primary" target="_blank" rel="noopener">
-                  Get the iOS app ↗
+                  Get the iOS app
                 </Link>
               ) : null}
               <Link href={project.liveUrl ?? 'https://momentumgrids.com/'} className="btn-ghost" target="_blank" rel="noopener">
-                Try it on the web ↗
+                Try it on the web
               </Link>
             </div>
           </div>

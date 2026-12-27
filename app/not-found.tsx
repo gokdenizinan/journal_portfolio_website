@@ -1,16 +1,12 @@
 import Link from 'next/link';
+import { Stage } from '@/components/Stage';
 
 export default function NotFound() {
   return (
     <main className="not-found-page">
       <section className="not-found-shell container">
+        <Stage scene="lost" className="not-found-stage" label="404, written in squares." />
         <div className="not-found-card reveal-up">
-          <div className="not-found-status" aria-hidden="true">
-            <span>GET</span>
-            <strong>/missing-page</strong>
-            <em>404 Not Found</em>
-          </div>
-
           <span className="small-note-kicker">Page not found</span>
           <h1>404: This page wandered off.</h1>
           <p className="not-found-copy">The site is alive. The path just does not point anywhere useful.</p>

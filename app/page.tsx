@@ -1,18 +1,11 @@
 import Link from 'next/link';
-import { FeaturedProjects, OtherProjects } from '@/components/ProjectList';
-import { SectionHeader } from '@/components/SectionHeader';
-import { SmallNoteCard } from '@/components/SmallNoteCard';
-import { WritingCard } from '@/components/WritingCard';
-import { revealDelay } from '@/lib/styles';
+import { PinTicker, RankControls, RankLabels, TypeDemo } from '@/components/CellDemos';
+import { Stage } from '@/components/Stage';
+import { projectScenes, writingScenes } from '@/lib/cells/drawings';
+import { getOtherProjects, getProjectLinks, projects, type Project } from '@/lib/projects';
 import { getLatestFeaturedEssays, getSmallNotes } from '@/lib/writings';
 import { site } from '@/lib/site';
-
-const heroFacts = [
-  { value: 'SoftwareX', label: 'First-author paper, in minor revision' },
-  { value: 'Wageningen', label: 'Student researcher, summer 2026' },
-  { value: 'App Store', label: 'Momentum Grids, live since Sept 2026' },
-  { value: '3.96 / 4.0', label: 'GPA, High Honor every semester' },
-];
+import styles from './home.module.css';
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -26,195 +19,298 @@ const personJsonLd = {
   sameAs: [site.github, site.linkedin],
 };
 
+function findProject(slug: string): Project {
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) throw new Error(`Project ${slug} is missing from lib/projects.ts`);
+  return project;
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  return (
+    <p className={styles.links}>
+      {getProjectLinks(project).map((link) =>
+        link.external ? (
+          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        ) : (
+          <Link key={link.href} href={link.href}>
+            {link.label}
+          </Link>
+        ),
+      )}
+    </p>
+  );
+}
+
 export default function HomePage() {
+  const hugselect = findProject('hugselect-django-ui');
+  const momentum = findProject('momentum-grids');
+  const crosspoint = findProject('crosspoint-free-ink');
   const latestWritings = getLatestFeaturedEssays(3);
   const latestNote = getSmallNotes()[0];
+  const writings = latestNote ? [...latestWritings, latestNote] : latestWritings;
 
   return (
-    <main>
+    <main className={styles.home}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
       />
 
-      <section className="hero" id="home">
-        <div className="hero-inner">
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <p className="hero-status reveal-up" style={revealDelay('0ms')}>
-                Open to research internships, summer 2027
-              </p>
-              <h1 className="hero-name reveal-up" style={revealDelay('60ms')}>
-                {site.name}
-              </h1>
-              <p className="hero-lead reveal-up" style={revealDelay('120ms')}>
-                I study <strong>Computer Science &amp; Engineering</strong>, with a double major in{' '}
-                <strong>Economics</strong>, at Sabancı University. I build research software, native apps and
-                embedded tools, and write about how systems work.
-              </p>
-              <div className="hero-cta reveal-up" style={revealDelay('180ms')}>
-                <a href={site.cvPdf} className="btn-primary" download="Gokdeniz-Inan-CV.pdf">
-                  Download CV <span aria-hidden="true">↓</span>
-                </a>
-                <a href="#work" className="btn-ghost">
-                  Selected work
-                </a>
-              </div>
-              <ul className="hero-links reveal-up" style={revealDelay('240ms')}>
-                <li>
-                  <a href={site.github} target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                </li>
-              </ul>
-            </div>
-            <figure className="hero-photo reveal-up" style={revealDelay('120ms')}>
-              <img src={site.portrait} width={720} height={900} alt={`Portrait of ${site.name}`} />
-            </figure>
+      <section className={styles.hero} id="home" data-ground="paper">
+        <div className={styles.heroCopy}>
+          <h1>
+            <span>Gökdeniz</span> <span>İnan</span>
+          </h1>
+          <p className={styles.lead}>
+            I study computer science and economics at Sabancı University. I build research software, native apps and
+            firmware for small devices, and write about how things work.
+          </p>
+          <p className={styles.actions}>
+            <a href={site.cvPdf} className="btn-primary" download="Gokdeniz-Inan-CV.pdf">
+              Download CV
+            </a>
+            <a href="#research" className="btn-ghost">
+              See the work
+            </a>
+          </p>
+          <p className={styles.open}>Open to research internships, summer 2027</p>
+        </div>
+        <Stage scene="portrait" className={styles.portrait} label="Portrait of Gökdeniz İnan, drawn with small squares.">
+          <img src={site.portrait} width={720} height={900} alt="" className={styles.portraitPhoto} />
+        </Stage>
+        <p className={styles.hint}>
+          This portrait and every drawing below are made of the same few thousand squares. Run the pointer over them.
+        </p>
+      </section>
+
+      <section className={styles.chapter} id="research" data-chapter data-ground="yellow" aria-labelledby="hugselect">
+        <div className={styles.side}>
+          <Stage
+            scene="field"
+            className={styles.board}
+            label="A field of squares standing for 69,000 models. It thins out to a few, which then line up as a ranked bar chart, and at the end form a paper."
+          >
+            <RankLabels />
+          </Stage>
+        </div>
+        <div className={styles.beats}>
+          <div className={styles.beat} data-beat="field">
+            <p className={styles.kind}>Research, Wageningen University, 2026</p>
+            <h2 id="hugselect">HugSelect</h2>
+            <p>
+              Hugging Face lists far more models than anyone can compare by hand. HugSelect helps researchers choose,
+              working from a snapshot of 69,000 of them. Each square here stands for a handful.
+            </p>
           </div>
-          <ul className="hero-facts reveal-up" style={revealDelay('300ms')}>
-            {heroFacts.map((fact) => (
-              <li key={fact.value}>
-                <strong>{fact.value}</strong>
-                <span>{fact.label}</span>
+          <div className={styles.beat} data-beat="filter">
+            <h3>Say what you need</h3>
+            <p>
+              You describe the task in your own words and mark what you must, should or could have. Hard limits remove
+              models. Softer wishes only change their order.
+            </p>
+          </div>
+          <div className={styles.beat} data-beat="rank">
+            <h3>Get a short list, with reasons</h3>
+            <p>Every place in the ranking can be traced back to a criterion. Change the must-have and see what moves.</p>
+            <RankControls />
+            <p className={styles.small}>Toy example with five made-up models.</p>
+          </div>
+          <div className={styles.beat} data-beat="paper">
+            <h3>Then write it down</h3>
+            <p>
+              I built the interface and the explanation layer, and I am first author of the software paper, in minor
+              revision at <em>SoftwareX</em>. The release has 147 automated tests and is archived on{' '}
+              <a href="https://doi.org/10.5281/zenodo.22210820" target="_blank" rel="noopener noreferrer">
+                Zenodo
+              </a>
+              .
+            </p>
+            <ProjectLinks project={hugselect} />
+          </div>
+        </div>
+      </section>
+
+      <section
+        className={`${styles.chapter} ${styles.flip}`}
+        id="work"
+        data-chapter
+        data-ground="ember"
+        aria-labelledby="momentum"
+      >
+        <div className={styles.side}>
+          <Stage
+            scene="one"
+            className={styles.board}
+            label="One large square, which breaks into a year of small ones, and then into a pixel-art scene from the app with a soldier facing a bull."
+          />
+        </div>
+        <div className={styles.beats}>
+          <div className={styles.beat} data-beat="one">
+            <p className={styles.kind}>iPhone app and web, 2026 to now</p>
+            <h2 id="momentum">Momentum Grids</h2>
+            <p>One square is one day you kept a habit. On its own it doesn&apos;t look like much.</p>
+          </div>
+          <div className={styles.beat} data-beat="year">
+            <h3>A year of them does</h3>
+            <p>
+              A missed day stays a missed day. It never resets the rest, and days off for illness or travel can be
+              frozen, shown here in blue. I designed and built the SwiftUI app, the Django API behind it and more than
+              1,800 automated tests.
+            </p>
+          </div>
+          <div className={styles.beat} data-beat="quest">
+            <h3>And some of them fight a bull</h3>
+            <p>
+              Each week is an island with an opponent, and every habit you complete is a strike. This is the real scene
+              from the app, one square per pixel. It has been on the App Store since September 2026, in English and
+              Turkish.
+            </p>
+            <ProjectLinks project={momentum} />
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.chapter} data-chapter data-ground="screen" aria-labelledby="crosspoint">
+        <div className={styles.side}>
+          <Stage
+            scene="pin"
+            className={styles.board}
+            label="An e-paper screen made of squares. It shows a six-digit pairing code, then the text you type, then a Wi-Fi symbol with the word eduroam."
+          />
+        </div>
+        <div className={styles.beats}>
+          <div className={styles.beat} data-beat="pin">
+            <PinTicker />
+            <p className={styles.kind}>Open source, embedded C++, 2026</p>
+            <h2 id="crosspoint">CrossPoint &amp; Free-Ink</h2>
+            <p>
+              Open firmware for small e-paper readers. I taught it to pair with full Bluetooth keyboards, with a fresh
+              six-digit code each time.
+            </p>
+          </div>
+          <div className={styles.beat} data-beat="type">
+            <h3>So you can type on a book</h3>
+            <p>
+              Wi-Fi passwords, sync addresses, searches: any text field takes a real keyboard now, with English and
+              Turkish layouts.
+            </p>
+            <TypeDemo />
+          </div>
+          <div className={styles.beat} data-beat="wifi">
+            <h3>And take it to campus</h3>
+            <p>
+              University networks don&apos;t use a shared password, so the reader could not join them. I added
+              WPA2-Enterprise support and tested it on eduroam with a real device. All three pull requests are open and
+              under review.
+            </p>
+            <ProjectLinks project={crosspoint} />
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.index} data-chapter data-line="0.5" data-ground="blue" aria-labelledby="more">
+        <h2 id="more">More things I made</h2>
+        <div className={styles.indexGrid}>
+          <ul className={styles.rows}>
+            {getOtherProjects().map((project) => (
+              <li key={project.title} data-beat={projectScenes[project.title] ?? 'book'} data-hover>
+                <h3>{project.title}</h3>
+                <div>
+                  <p>{project.description}</p>
+                  <p className={styles.tech}>{project.technologies.join(', ')}</p>
+                  <ProjectLinks project={project} />
+                </div>
               </li>
             ))}
+          </ul>
+          <div className={styles.indexSide}>
+            <Stage scene="book" className={styles.glyph} label="A small drawing for each project in the list." />
+          </div>
+        </div>
+      </section>
+
+      <section
+        className={`${styles.index} ${styles.writings}`}
+        data-chapter
+        data-line="0.5"
+        data-ground="paper"
+        aria-labelledby="writing"
+      >
+        <h2 id="writing">Things I wrote down</h2>
+        <div className={styles.indexGrid}>
+          <div className={styles.indexSide}>
+            <Stage scene="airtag" className={styles.glyph} label="A small drawing for each article in the list." />
+          </div>
+          <ul className={styles.rows}>
+            {writings.map((writing) => (
+              <li key={writing.slug} data-beat={writingScenes[writing.slug] ?? 'airtag'} data-hover>
+                <Link href={`/${writing.slug}.html`}>
+                  <h3>{writing.title}</h3>
+                  <p>{writing.description}</p>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/writings.html" className={styles.all}>
+                All writings
+              </Link>
+            </li>
           </ul>
         </div>
       </section>
 
-      <section className="section" id="research">
-        <div className="container">
-          <SectionHeader label="Research & Education" href="/cv.html" linkLabel="Full CV →" />
-          <ol className="timeline-list">
-            <li className="timeline-item reveal-up">
-              <p className="timeline-when">Summer 2026</p>
-              <div className="timeline-body">
-                <h3>Student Researcher</h3>
-                <p className="timeline-org">Information Technology Group, Wageningen University &amp; Research</p>
-                <p>
-                  Worked on HugSelect, a decision-support tool for choosing Hugging Face foundation models. I built its
-                  interface and explanation layer and validated the reproducible release.
-                </p>
-                <div className="timeline-pub">
-                  <span className="pub-badge">Paper</span>
-                  <div>
-                    <p className="pub-title">
-                      HugSelect: An Evidence-Driven Multi-Criteria Decision-Support Tool for Hugging Face Model
-                      Selection
-                    </p>
-                    <p className="pub-authors">
-                      <strong>G. İnan</strong>, A. C. Adalı, K. E. Bennin, B. Tekinerdogan, S. Farshidi
-                    </p>
-                    <p className="pub-venue">
-                      First-author software paper, <em>SoftwareX</em>, in minor revision · Software on Zenodo:{' '}
-                      <a href="https://doi.org/10.5281/zenodo.22210820" target="_blank" rel="noopener noreferrer">
-                        10.5281/zenodo.22210820
-                      </a>
-                    </p>
-                  </div>
-                </div>
-                <div className="timeline-links">
-                  <Link href="/hugselect-django-ui.html">Case study →</Link>
-                  <a href="https://github.com/gokdenizinan/hugselect-django-ui" target="_blank" rel="noopener noreferrer">
-                    Code ↗
-                  </a>
-                </div>
-              </div>
-            </li>
-            <li className="timeline-item reveal-up">
-              <p className="timeline-when">Spring 2026</p>
-              <div className="timeline-body">
-                <h3>Erasmus Exchange Semester</h3>
-                <p className="timeline-org">Wageningen University &amp; Research, Netherlands</p>
-              </div>
-            </li>
-            <li className="timeline-item reveal-up">
-              <p className="timeline-when">2023 – 2028</p>
-              <div className="timeline-body">
-                <h3>BSc Computer Science &amp; Engineering, double major in Economics</h3>
-                <p className="timeline-org">Sabancı University, Istanbul · Minor in Finance</p>
-                <p className="timeline-facts">
-                  <span>GPA 3.96 / 4.0</span>
-                  <span>High Honor every semester</span>
-                  <span>Half scholarship for academic excellence</span>
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section className="section section-dark" id="work">
-        <div className="container">
-          <SectionHeader label="Selected Work" light />
-          <FeaturedProjects />
-          <OtherProjects />
-        </div>
-      </section>
-
-      <section className="section" id="writings-preview">
-        <div className="container">
-          <SectionHeader label="Latest Writings" href="/writings.html" linkLabel="View all →" />
-          <div className="posts-grid">
-            {latestWritings.map((writing) => (
-              <WritingCard key={writing.slug} writing={writing} />
-            ))}
+      <section className={styles.about} id="about" data-ground="paper" aria-labelledby="about-title">
+        <h2 id="about-title">All the way through</h2>
+        <div className={styles.aboutGrid}>
+          <div className={styles.aboutCopy}>
+            <p>
+              I like projects that go from one end to the other: from a research prototype to a tested release, from a
+              SwiftUI screen to the API behind it, from a Bluetooth specification to firmware on a real device.
+            </p>
+            <p>
+              Studying computer science and economics together shapes how I work. I care about how a system is built, and
+              about the decisions people make with it.
+            </p>
           </div>
+          <dl className={styles.facts}>
+            <div>
+              <dt>2023 to 2028</dt>
+              <dd>
+                <strong>Sabancı University, Istanbul</strong>
+                BSc Computer Science and Engineering, double major in Economics, minor in Finance. GPA 3.96 / 4.0, High
+                Honor every semester.
+              </dd>
+            </div>
+            <div>
+              <dt>Summer 2026</dt>
+              <dd>
+                <strong>Wageningen University &amp; Research</strong>
+                Student researcher, Information Technology Group.
+              </dd>
+            </div>
+            <div>
+              <dt>Spring 2026</dt>
+              <dd>
+                <strong>Wageningen University &amp; Research</strong>
+                Erasmus exchange semester.
+              </dd>
+            </div>
+          </dl>
         </div>
+        <Link href="/cv.html" className="btn-ghost">
+          See the full CV, week by week
+        </Link>
       </section>
 
-      <section className="section small-notes-preview">
-        <div className="container">
-          <SectionHeader label="Small Notes" href="/writings.html#small-notes" linkLabel="View notes →" />
-          <div className="small-notes-grid">{latestNote ? <SmallNoteCard note={latestNote} /> : null}</div>
-        </div>
-      </section>
-
-      <section className="section" id="about">
-        <div className="container">
-          <div className="about-grid">
-            <div className="about-left">
-              <span className="section-label">About</span>
-              <h2 className="about-title">
-                Curious about
-                <br />
-                <em>how things work.</em>
-              </h2>
-            </div>
-            <div className="about-right">
-              <p>
-                I like projects that go all the way through: from a research prototype to a tested, reproducible
-                release; from a SwiftUI screen to the Django API behind it; from a Bluetooth specification to firmware
-                running on a real device.
-              </p>
-              <p>
-                Studying computer science and economics together shapes how I work: I care about how a system is built
-                and about the decisions people make with it. Alongside code, I write explainers on everyday technology
-                and notes on music theory.
-              </p>
-              <p>
-                I&apos;m based in <strong>Istanbul</strong> and looking for <strong>research internships for summer
-                2027</strong>. Email is the quickest way to reach me.
-              </p>
-              <div className="about-links">
-                <a href={`mailto:${site.email}`} className="btn-primary">
-                  Email me
-                </a>
-                <Link href="/cv.html" className="btn-ghost">
-                  View CV
-                </Link>
-              </div>
-            </div>
-          </div>
+      <section className={styles.end} data-ground="blue" aria-labelledby="end-title">
+        <Stage scene="summer" className={styles.summer} label="The year 2027, written in squares." />
+        <div className={styles.endCopy}>
+          <h2 id="end-title">I&apos;m looking for a research internship for the summer.</h2>
+          <a href={`mailto:${site.email}`} className={styles.mail}>
+            {site.email}
+          </a>
         </div>
       </section>
     </main>
