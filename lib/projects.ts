@@ -119,11 +119,11 @@ export const projects: Project[] = [
     tier: 'other',
   },
   {
-    title: 'gokdeniz-books',
+    title: 'mimir.',
     description:
-      'Self-hosted e-book library that syncs reading progress between Kobo, KOReader/CrossPoint and OPDS readers.',
+      'Self-hosted e-book library with a web reader. A book opens where you left off, on a Kobo, a KOReader/CrossPoint device or in the browser.',
     technologies: ['Python', 'FastAPI', 'SQLite', 'Docker'],
-    githubUrl: 'https://github.com/gokdenizinan/gokdeniz-books',
+    githubUrl: 'https://github.com/gokdenizinan/mimir',
     published: '2026-12-03',
     tier: 'other',
   },

@@ -1,10 +1,11 @@
 export const cvProjects = [
   {
-    role: "gokdeniz-books",
-    company: "Self-Hosted Sync Server — Python, FastAPI, SQLite, Docker",
+    role: "mimir.",
+    company: "Self-Hosted E-Book Library — Python, FastAPI, SQLite, Docker",
     period: "Dec 2026",
     items: [
       "Built a self-hosted e-book library and sync backend uniting Kobo Stock Nickel Sync API (4.38+ OIDC, entitlements, KEPUB delivery), KOReader/CrossPoint KOSync, and OPDS behind a drag-and-drop web UI.",
+      "Built a web reader that uses the same KoboSpan positions as a Kobo and asks which position to keep when another device has moved the book.",
       "Automated EPUB-to-KEPUB conversion (kepubify), cover extraction, spine indexing, and partial-MD5 hash matching for both newly uploaded and pre-existing side-loaded books.",
       "Designed a bidirectional DOM-aware EPUB/KEPUB position translator mapping CrossPoint XPaths to KoboSpan anchors via visible-character offsets and spine-shift reconciliation.",
     ],

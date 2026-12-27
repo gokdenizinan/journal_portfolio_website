@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 const projectLinks: Record<string, { href: string; label: string }> = {
-  "gokdeniz-books": {
-    href: "https://github.com/gokdenizinan/gokdeniz-books",
+  "mimir.": {
+    href: "https://github.com/gokdenizinan/mimir",
     label: "View on GitHub",
   },
   "CrossPoint Reader & Free-Ink SDK": {

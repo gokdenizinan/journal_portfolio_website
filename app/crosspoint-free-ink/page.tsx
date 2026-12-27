@@ -154,12 +154,12 @@ export default function CrossPointFreeInkPage() {
             <span className="small-note-kicker">Related</span>
             <h2>Reading across devices</h2>
             <p>
-              The same e-reader is one of the clients of gokdeniz-books, my self-hosted library that keeps reading
-              progress in sync between Kobo, KOReader/CrossPoint and OPDS readers.
+              The same e-reader is one of the clients of mimir, my self-hosted e-book library that keeps
+              reading progress in sync between Kobo, KOReader/CrossPoint and the browser.
             </p>
             <div className="post-actions related-writing-actions">
-              <Link href="https://github.com/gokdenizinan/gokdeniz-books" className="btn-primary" target="_blank" rel="noopener">
-                gokdeniz-books on GitHub ↗
+              <Link href="https://github.com/gokdenizinan/mimir" className="btn-primary" target="_blank" rel="noopener">
+                mimir. on GitHub ↗
               </Link>
               <Link href="/cv.html" className="btn-ghost">
                 See it in my CV
