@@ -313,6 +313,7 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     const next = pickStage();
     paintGround(next);
     if (!next) {
+      if (stage) delete stage.dataset.scene;
       stage = null;
       return;
     }

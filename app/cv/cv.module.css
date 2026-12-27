@@ -63,12 +63,15 @@
     width: 100%;
     aspect-ratio: 52 / 5;
     margin: 6px 0 10px;
-    /* An empty calendar, 52 weeks by 5 years, until the squares get here. */
-    background: conic-gradient(from 270deg at 74% 74%, color-mix(in srgb, var(--ink) 9%, var(--ground)) 25%, transparent 0) 0 0 / calc(100% / 52) 20%;
+    background-size: calc(100% / 52) 20%;
+  }
+  /* An empty calendar while the squares are elsewhere. */
+  .weekline:not([data-scene]), .stripStage:not([data-scene]) {
+    background-image: conic-gradient(from 270deg at 74% 74%, color-mix(in srgb, var(--ink) 9%, var(--ground)) 25%, transparent 0);
   }
   .stripInner { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 8px; }
   .years { font-size: 1.125rem; }
-  .stripStage { aspect-ratio: 26 / 10; }
+  .stripStage { aspect-ratio: 26 / 10; background-size: calc(100% / 26) 10%; }
   .caption { margin-left: 0; font-size: 0.9375rem; min-height: 2.7em; }
   .section { display: block; }
   .section h2 { position: static; margin-bottom: 24px; font-size: 2.5rem; }
