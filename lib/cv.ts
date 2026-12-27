@@ -72,6 +72,7 @@ export const cvProjects = [
       "Native SwiftUI app with widgets, Live Activities, Siri shortcuts and offline sync, backed by a Django REST API shared with the web app.",
       "Behaviour-change design without fragile streaks: days can be frozen for illness or travel, and progress stays visible.",
       "Accessibility and localisation: Dynamic Type, VoiceOver, English and Turkish; 1,800+ automated tests and CI-gated releases.",
+      "Momentum Terminal: an open-source command-line companion for focus timers and daily habits, synced with the app and the website; one dependency-free Python file, installed with Homebrew.",
     ],
   },
   {
