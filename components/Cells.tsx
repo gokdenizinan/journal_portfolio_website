@@ -16,5 +16,9 @@ export function Cells() {
     window.dispatchEvent(new Event('scroll'));
   }, [pathname]);
 
-  return <canvas ref={canvas} className="cells" aria-hidden="true" />;
+  return (
+    <div className="cells-sheet" aria-hidden="true">
+      <canvas ref={canvas} className="cells" />
+    </div>
+  );
 }

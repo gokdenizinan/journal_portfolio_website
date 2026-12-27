@@ -52,6 +52,9 @@ function Entry({ entry }: { entry: CvEntry }) {
   return (
     <li id={slug(entry.role)} className={styles.entry} data-beat="weeks" data-arg={entry.weeks ?? ''} data-hover>
       <p className={styles.period}>{plainPeriod(entry.period)}</p>
+      {entry.weeks ? (
+        <Stage scene="weekline" className={styles.weekline} label={`The weeks of ${entry.role}, marked in a calendar.`} />
+      ) : null}
       <div>
         <h3>{entry.role}</h3>
         <p className={styles.company}>{entry.company.replace(' — ', '. ')}</p>

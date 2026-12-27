@@ -8,6 +8,9 @@ import { colour, paramOf, scenes, type Frame, type SceneEnv, type SceneId } from
  * the squares; each one flies to its place in that scene on its own spring, so a
  * change of mind halfway (scrolling back, another page) just bends the flight.
  * Inside `[data-chapter]`, the `[data-beat]` at the reading line picks the scene.
+ *
+ * On phones nothing is pinned: every beat has a stage of its own, the one nearest to
+ * the reading line gets the squares, and the canvas lies on the page.
  */
 
 const VERTEX = `#version 300 es
@@ -139,6 +142,14 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
   let hovered: HTMLElement | null = null;
   let chapterBeat: HTMLElement | null = null;
 
+  // On the page: phones scroll without waiting for scripts, so a canvas fixed to the
+  // screen would let the drawings trail behind the text. There the canvas is part of the
+  // page instead, taller than the screen, and moves along only when the screen nears its edge.
+  let flow = false;
+  let sheetTop = 0;
+  let sheetHeight = 0;
+  let haste = 1;
+
   const pointer = { x: -1e4, y: -1e4, power: 0, inside: false };
   /** True while a drawing is being pressed: the squares there stay blown apart. */
   let pressed = false;
@@ -148,6 +159,7 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
   /* ------------------------------------------------------------ choosing */
 
   function pickStage(): HTMLElement | null {
+    if (window.innerWidth < NARROW) return nearestStage();
     let best: HTMLElement | null = null;
     let bestShare = 0;
     for (const element of document.querySelectorAll<HTMLElement>('[data-cells]')) {
@@ -164,9 +176,42 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     return bestShare > 0.04 ? best : null;
   }
 
-  function pickBeat(chapter: Element): HTMLElement | null {
+  function nearestStage(): HTMLElement | null {
+    const line = window.innerHeight * 0.6;
+    let best: HTMLElement | null = null;
+    let distance = Infinity;
+    for (const element of document.querySelectorAll<HTMLElement>('[data-cells]')) {
+      const box = element.getBoundingClientRect();
+      if (!box.width || !box.height || box.bottom <= 0 || box.top >= window.innerHeight) continue;
+      // The same loyalty as above: scrolling back and forth a little changes nothing.
+      const away = Math.abs((box.top + box.bottom) / 2 - line) * (element === stage ? 0.9 : 1);
+      if (away < distance) {
+        best = element;
+        distance = away;
+      }
+    }
+    return best;
+  }
+
+  /** Whether the stage scrolls with the page, rather than being held in place. */
+  function flows(element: HTMLElement): boolean {
+    if (window.innerWidth >= NARROW) return false;
+    for (let at: HTMLElement | null = element; at && at !== document.body; at = at.parentElement) {
+      const { position } = getComputedStyle(at);
+      if (position === 'sticky' || position === 'fixed') return false;
+    }
+    return true;
+  }
+
+  function pickBeat(chapter: Element, drawn: HTMLElement): HTMLElement | null {
     const beats = [...chapter.querySelectorAll<HTMLElement>('[data-beat]')];
     if (!beats.length) return null;
+    if (window.innerWidth < NARROW) {
+      // Here a stage speaks for the beat it stands in, and for nothing else.
+      const own = drawn.closest<HTMLElement>('[data-beat]');
+      for (const beat of beats) beat.toggleAttribute('data-active', beat === own);
+      return own;
+    }
     const line = window.innerHeight * Number((chapter as HTMLElement).dataset.line ?? (window.innerWidth < NARROW ? 0.74 : 0.52));
     let best = beats[0];
     let distance = Infinity;
@@ -188,13 +233,21 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     return chosen;
   }
 
-  function paintGround() {
+  function paintGround(drawn: HTMLElement | null) {
     const line = window.innerHeight * 0.5;
     let ground = 'paper';
     for (const element of document.querySelectorAll<HTMLElement>('[data-ground]')) {
       if (element === document.documentElement) continue;
       const box = element.getBoundingClientRect();
       if (box.top <= line && box.bottom > line) ground = element.dataset.ground ?? ground;
+    }
+    // On phones the drawing arrives before its section reaches the middle: change with the squares,
+    // or they would land on the wrong colour.
+    if (drawn && window.innerWidth < NARROW) {
+      const box = drawn.getBoundingClientRect();
+      const middle = (box.top + box.bottom) / 2;
+      const own = drawn.closest<HTMLElement>('[data-ground]:not(html)')?.dataset.ground;
+      if (own && middle > 0 && middle < window.innerHeight) ground = own;
     }
     if (document.documentElement.dataset.ground !== ground) document.documentElement.dataset.ground = ground;
   }
@@ -226,6 +279,8 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
       for (let i = 0; i < N; i += 1) order[slots[i]] = squares[i];
     }
 
+    // A drawing passes by quickly under a thumb; the squares have to be there in time.
+    haste = flow ? 2 : 1;
     hasUnder = Boolean(next.under);
     for (let slot = 0; slot < N; slot += 1) {
       const i = order[slot];
@@ -239,7 +294,7 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
         if (next.under) under[i * 3 + k] = next.under[at * 3 + k];
       }
       wait[i] = travel
-        ? ((next.x[at] ?? 0) / next.cols) * 0.34 + Math.random() * 0.1
+        ? (((next.x[at] ?? 0) / next.cols) * 0.34 + Math.random() * 0.1) / haste
         : ((next.x[at] ?? 0) / next.cols) * 0.16;
     }
     clock = 0;
@@ -255,15 +310,15 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
   }
 
   function direct() {
-    paintGround();
     const next = pickStage();
+    paintGround(next);
     if (!next) {
       stage = null;
       return;
     }
     const chapter = next.closest('[data-chapter]');
-    const beat = chapter ? pickBeat(chapter) : null;
-    const wanted = beat?.dataset.beat || next.dataset.cells;
+    const beat = chapter ? pickBeat(chapter, next) : null;
+    const wanted = beat?.contains(next) ? next.dataset.cells : beat?.dataset.beat || next.dataset.cells;
     if (!isScene(wanted)) return;
 
     const box = next.getBoundingClientRect();
@@ -278,7 +333,10 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
           y[i] += dy;
         }
       }
+      if (stage) delete stage.dataset.scene;
       stage = next;
+      flow = flows(next);
+      canvas.toggleAttribute('data-flow', flow);
     }
     stageX = box.left;
     stageY = box.top;
@@ -290,6 +348,7 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     const arg = beat?.dataset.arg ?? next.dataset.arg ?? '';
     const version = paramOf[wanted] ? getCellVersion() : 0;
     const nextKey = `${wanted}|${arg}|${version}|${width}x${height}|${ready}`;
+    if (next.dataset.scene !== wanted) next.dataset.scene = wanted;
     if (nextKey === key) return;
 
     const env: SceneEnv = {
@@ -318,7 +377,6 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     cast(drawing, width, height, drawing.family !== family || first);
     family = drawing.family;
     key = nextKey;
-    next.dataset.scene = wanted;
   }
 
   /* --------------------------------------------------------------- moving */
@@ -375,7 +433,7 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
         }
         const dx = goalX - x[i];
         const dy = goalY - y[i];
-        const k = stiff[i];
+        const k = stiff[i] * haste;
         const drag = 1.72 * Math.sqrt(k);
         vx[i] += (k * dx - drag * vx[i] - bend[i] * dy) * dt;
         vy[i] += (k * dy - drag * vy[i] + bend[i] * dx) * dt;
@@ -404,15 +462,30 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
     return moving || touch;
   }
 
+  /** Lay the canvas on the page around the screen. Returns where the stage starts on it. */
+  function layCanvas(ratio: number): number {
+    if (!flow) {
+      canvas.style.transform = '';
+      return stageY;
+    }
+    const spare = sheetHeight - window.innerHeight;
+    const above = window.scrollY - sheetTop;
+    if (above < spare * 0.2 || above > spare * 0.8) sheetTop = Math.max(0, Math.round(window.scrollY - spare / 2));
+    canvas.style.transform = `translateY(${sheetTop}px)`;
+    // Whole device pixels, or resting squares would shimmer while the page moves.
+    return Math.round((stageY + window.scrollY - sheetTop) * ratio) / ratio;
+  }
+
   function draw() {
     const ratio = canvas.width / window.innerWidth;
+    const top = layCanvas(ratio);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     if (!stage) return;
     for (let i = 0, o = 0; i < N; i += 1, o += STRIDE) {
       vertices[o] = (x[i] + stageX) * ratio;
-      vertices[o + 1] = (y[i] + stageY) * ratio;
+      vertices[o + 1] = (y[i] + top) * ratio;
       vertices[o + 2] = s[i] * ratio;
       vertices[o + 3] = c[i * 3];
       vertices[o + 4] = c[i * 3 + 1];
@@ -448,8 +521,19 @@ export function startCells(canvas: HTMLCanvasElement): () => void {
 
   function resize() {
     const ratio = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(window.innerWidth * ratio);
-    canvas.height = Math.round(window.innerHeight * ratio);
+    const width = Math.round(window.innerWidth * ratio);
+    // Phones resize the window whenever their bars slide away; the taller sheet has room for that.
+    const roomy = window.innerWidth < NARROW;
+    if (!roomy || canvas.width !== width || sheetHeight < window.innerHeight * 1.5) {
+      sheetHeight = Math.round(window.innerHeight * (roomy ? 1.9 : 1));
+      canvas.width = width;
+      canvas.height = Math.round(sheetHeight * ratio);
+      canvas.style.height = roomy ? `${sheetHeight}px` : '';
+    }
+    if (stage) {
+      flow = flows(stage);
+      canvas.toggleAttribute('data-flow', flow);
+    }
     wake();
   }
 

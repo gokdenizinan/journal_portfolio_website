@@ -51,6 +51,8 @@
 .flip .beats { grid-column: 2; }
 .board { position: sticky; top: calc(var(--nav-h) + 4svh); height: calc(92svh - var(--nav-h)); }
 .beat { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; }
+/* Phones get a drawing per step instead of the pinned board. */
+@media (min-width: 800px) { .inline { display: none; } }
 .beat > p { max-width: 31rem; margin-top: 18px; font-size: clamp(1.125rem, 1.35vw, 1.3125rem); line-height: 1.45; }
 .beat h2 {
   font-size: clamp(3rem, 6.1vw, 7rem);
@@ -94,7 +96,7 @@
 .tone0 { --tone: #11131a; }
 .rankResult { margin-top: 14px; font-size: 1.0625rem; min-height: 3.2em; }
 .rankLabels { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s ease; }
-.board[data-scene='rank'] .rankLabels { opacity: 1; transition-delay: 0.5s; }
+[data-scene='rank'] > .rankLabels { opacity: 1; transition-delay: 0.5s; }
 .rankLabels span {
   position: absolute;
   inset: 0 0 auto;
@@ -175,14 +177,16 @@
 
 @media (max-width: 799px) {
   .chapter, .flip { display: block; }
-  .side { position: sticky; top: var(--nav-h); z-index: 2; margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter) 16px; background: var(--ground); }
-  .board { position: relative; top: 0; height: 44svh; }
-  .beat { min-height: 78svh; justify-content: flex-start; padding-top: 18px; }
+  /* No pinned board here: each step carries its own drawing and the squares fly from one to the next.
+     A sticky box as wide as the screen also makes Safari paint a flat strip behind its address bar. */
+  .side, .indexSide { display: none; }
+  .chapter { padding-bottom: 24px; }
+  .beat { min-height: 0; justify-content: flex-start; padding: 36px 0 44px; }
+  .beat .inline { height: 40svh; margin-bottom: 20px; }
   .beat h2 { font-size: clamp(2.75rem, 14vw, 5rem); }
 
   .indexGrid, .writings .indexGrid, .aboutGrid { display: flex; flex-direction: column; gap: 0; }
-  .indexSide { order: -1; position: sticky; top: var(--nav-h); z-index: 2; margin: 0 calc(-1 * var(--gutter)); padding: 12px var(--gutter); background: var(--ground); }
-  .glyph { position: relative; top: 0; height: 28svh; }
+  .rows .inline { height: 26svh; margin-bottom: 18px; }
   .aboutCopy { margin-bottom: 36px; }
   .facts > div { grid-template-columns: 1fr; gap: 4px; }
   .endCopy { grid-template-columns: 1fr; }

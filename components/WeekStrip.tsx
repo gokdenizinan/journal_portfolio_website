@@ -12,7 +12,7 @@ type WeekStripProps = {
 const rows = ['2023/24', '2024/25', '2025/26', '2026/27', '2027/28'];
 const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-/** The calendar that stays on screen while the CV scrolls. Point at a week to read it, click to go there. */
+/** The calendar that stays on screen while the CV scrolls, except on phones. Point at a week to read it, click to go there. */
 export function WeekStrip({ entries }: WeekStripProps) {
   const board = useRef<HTMLDivElement>(null);
   const [week, setWeek] = useState<number | null>(null);
@@ -71,7 +71,7 @@ export function WeekStrip({ entries }: WeekStripProps) {
       </div>
       <p className={styles.caption} aria-hidden="true">
         {week === null
-          ? 'One square is one week. Point at one to see what I was doing.'
+          ? 'One square is one week. Pick one to see what I was doing.'
           : `${thisWeek === week ? 'This week' : `Week of ${day.format(weekStart(week))}`}: ${
               busy.length ? busy.map((entry) => entry.name).join(', ') : 'still open'
             }`}

@@ -795,6 +795,8 @@ export const scenes = {
     const { perRow, block } = stripLayout(env.narrow);
     return weekGrid(env, perRow, block, 'weeks');
   },
+  /** The same calendar at a height of one line, for a single CV entry on a phone. */
+  weekline: (env: SceneEnv) => weekGrid(env, 52, 2, 'weeks'),
 } satisfies Record<string, (env: SceneEnv) => Frame>;
 
 /** Scenes that read a value the visitor can change. */

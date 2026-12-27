@@ -98,6 +98,7 @@ export default function HomePage() {
         </div>
         <div className={styles.beats}>
           <div className={styles.beat} data-beat="hug">
+            <Stage scene="hug" className={styles.inline} label="A smiling face hugging one selected model, drawn with squares." />
             <p className={styles.kind}>Research, Wageningen University, 2026</p>
             <h2 id="hugselect">HugSelect</h2>
             <p>
@@ -106,6 +107,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className={styles.beat} data-beat="request">
+            <Stage scene="request" className={styles.inline} label="A request form made of squares, with one wish marked must, one should and one could." />
             <h3>Say what you need</h3>
             <p>
               You describe the task in your own words and mark what you must, should or could have. Hard limits remove
@@ -113,12 +115,16 @@ export default function HomePage() {
             </p>
           </div>
           <div className={styles.beat} data-beat="rank">
+            <Stage scene="rank" className={styles.inline} label="Five made-up models as bars, ranked.">
+              <RankLabels />
+            </Stage>
             <h3>Get a short list, with reasons</h3>
             <p>Every place in the ranking can be traced back to a criterion. Change the must-have and see what moves.</p>
             <RankControls />
             <p className={styles.small}>Toy example with five made-up models.</p>
           </div>
           <div className={styles.beat} data-beat="paper">
+            <Stage scene="paper" className={styles.inline} label="The first page of a paper, drawn with squares." />
             <h3>Then write it down</h3>
             <p>
               I built the interface and the explanation layer, and I am first author of the software paper, in minor
@@ -149,12 +155,14 @@ export default function HomePage() {
         </div>
         <div className={styles.beats}>
           <div className={styles.beat} data-beat="habit">
+            <Stage scene="habit" className={styles.inline} label="A phone showing a reading habit, one square per day." />
             <p className={styles.kind}>iPhone app and web, 2026 to now</p>
             <h2 id="momentum">Momentum Grids</h2>
             <p>Every day you keep a habit fills one square. On its own it doesn&apos;t look like much.</p>
             <HabitDemo />
           </div>
           <div className={styles.beat} data-beat="year">
+            <Stage scene="year" className={styles.inline} label="A whole year of days as squares." />
             <h3>A year of them does</h3>
             <p>
               A missed day stays a missed day. It never resets the rest, and days off for illness or travel can be
@@ -163,6 +171,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className={styles.beat} data-beat="quest">
+            <Stage scene="quest" className={styles.inline} label="A pixel-art scene from the app: a soldier facing a bull." />
             <h3>And some of them fight a bull</h3>
             <p>
               Each week is an island with an opponent, and every habit you complete is a strike. This is the real scene
@@ -184,6 +193,7 @@ export default function HomePage() {
         </div>
         <div className={styles.beats}>
           <div className={styles.beat} data-beat="pin">
+            <Stage scene="pin" className={styles.inline} label="An e-paper screen showing a six-digit pairing code." />
             <PinTicker />
             <p className={styles.kind}>Open source, embedded C++, 2026</p>
             <h2 id="crosspoint">CrossPoint &amp; Free-Ink</h2>
@@ -193,6 +203,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className={styles.beat} data-beat="type">
+            <Stage scene="type" className={styles.inline} label="An e-paper screen showing the text you type." />
             <h3>So you can type on a book</h3>
             <p>
               Wi-Fi passwords, sync addresses, searches: any text field takes a real keyboard now, with English and
@@ -201,6 +212,7 @@ export default function HomePage() {
             <TypeDemo />
           </div>
           <div className={styles.beat} data-beat="wifi">
+            <Stage scene="wifi" className={styles.inline} label="An e-paper screen showing a Wi-Fi symbol and the word eduroam." />
             <h3>And take it to campus</h3>
             <p>
               University networks don&apos;t use a shared password, so the reader could not join them. I added
@@ -218,6 +230,11 @@ export default function HomePage() {
           <ul className={styles.rows}>
             {getOtherProjects().map((project) => (
               <li key={project.title} data-beat={projectScenes[project.title] ?? 'book'} data-hover>
+                <Stage
+                  scene={projectScenes[project.title] ?? 'book'}
+                  className={styles.inline}
+                  label={`A small drawing for ${project.title}.`}
+                />
                 <h3>{project.title}</h3>
                 <div>
                   <p>{project.description}</p>
@@ -248,6 +265,11 @@ export default function HomePage() {
           <ul className={styles.rows}>
             {writings.map((writing) => (
               <li key={writing.slug} data-beat={writingScenes[writing.slug] ?? 'airtag'} data-hover>
+                <Stage
+                  scene={writingScenes[writing.slug] ?? 'airtag'}
+                  className={styles.inline}
+                  label={`A small drawing for “${writing.title}”.`}
+                />
                 <Link href={`/${writing.slug}.html`}>
                   <h3>{writing.title}</h3>
                   <p>{writing.description}</p>
